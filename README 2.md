@@ -49,6 +49,13 @@ O primeiro administrador é cadastrado pelo console do Firebase. Os demais, pela
 - As chaves ficam na coleção `licencas_chaves`, que só administradores leem e gravam.
 - Quando um Zeev do tipo Licença é aprovado, cada licença ligada a ele ganha mais um ano a partir da expiração atual (ou da data da aprovação, se já venceu). Se o Zeev for cancelado, rejeitado ou a licença for desmarcada, a extensão é desfeita. O mesmo Zeev nunca estende a mesma licença duas vezes.
 
+## Correção de dados
+
+Na página Administração, o painel **Correção de dados** (só administradores) permite:
+
+- **Zerar reparos:** todo equipamento no fluxo de reparo (orçamento, aprovação, em reparo, pronto para retirada) volta para "No suporte", com o mesmo status. O defeito continua na ficha; assistência, O.S. e orçamento ficam no campo `reparoAnterior` e no histórico.
+- **Ocultar aparelhos que não são MacBook:** marca o campo `emMapeamento` nos tipos escolhidos. Eles saem do inventário, do painel, das pendências e da busca, mas continuam no banco e no backup. O mesmo painel mostra de novo quando o mapeamento terminar.
+
 ## Dados
 
 Os dados ficam no Firestore e **não** fazem parte deste repositório. Backups, planilhas e arquivos de importação têm dados pessoais de colaboradores e não devem ser versionados (ver `.gitignore`).

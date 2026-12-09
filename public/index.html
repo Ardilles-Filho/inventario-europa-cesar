@@ -369,6 +369,10 @@ td.zdesc .t { font-weight: 500; overflow-wrap: anywhere; }
 .access-form .btn, .backup-row .btn { height: 36px; }
 .roles-help { margin: 0; padding-left: 18px; color: var(--fg-2); font-size: 13px; display: grid; gap: 2px; }
 .backup-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fix-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.fix-cat { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; cursor: pointer; background: var(--bg); }
+.fix-cat input { accent-color: var(--accent); }
+.fix-cat .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12.5px; }
 .file-pick { position: relative; overflow: hidden; }
 .file-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 td select { height: 30px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); padding: 0 8px; }
@@ -929,7 +933,7 @@ function applySearch(list, parsed) {
    2. DADOS — repositório sobre o banco compartilhado do artefato
    ================================================================ */
 const store = {
-  state: { authReady: false, authUser: null, authError: null, role: null, roleChecked: false, backupInfo: null, assets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, chaves: {}, conn: 'connecting', connError: null, meId: null, names: {}, meta: null, toasts: [] },
+  state: { authReady: false, authUser: null, authError: null, role: null, roleChecked: false, backupInfo: null, assets: [], allAssets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, chaves: {}, conn: 'connecting', connError: null, meId: null, names: {}, meta: null, toasts: [] },
   subs: new Set(),
   set(patch) { this.state = { ...this.state, ...patch }; this.subs.forEach(f => f()); },
 };
@@ -958,7 +962,7 @@ const Repo = {
   init() {
     const auth = firebase.auth();
     auth.onAuthStateChanged(async u => {
-      if (!u) { this.stopRole(); this.stop(); store.set({ authReady: true, authUser: null, role: null, roleChecked: false, assets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, chaves: {}, conn: 'connecting' }); return; }
+      if (!u) { this.stopRole(); this.stop(); store.set({ authReady: true, authUser: null, role: null, roleChecked: false, assets: [], allAssets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, chaves: {}, conn: 'connecting' }); return; }
       const dom = (window.DOMINIO_PERMITIDO || '').toLowerCase();
       if (dom && !(u.email || '').toLowerCase().endsWith('@' + dom)) {
         await auth.signOut();
@@ -975,7 +979,7 @@ const Repo = {
     this.stopRole();
     this.unsubRole = firebase.firestore().doc('acessos/' + email).onSnapshot(d => {
       const papel = d.exists ? d.data().papel : null;
-      if (!PAPEIS[papel]) { this.stop(); store.set({ role: null, roleChecked: true, assets: [], people: [] }); return; }
+      if (!PAPEIS[papel]) { this.stop(); store.set({ role: null, roleChecked: true, assets: [], allAssets: [], people: [] }); return; }
       const first = !store.state.role;
       store.set({ role: papel, roleChecked: true });
       if (first || !this.db) this.start();
@@ -1005,8 +1009,9 @@ const Repo = {
       clearTimeout(timer);
       const list = docsFrom(snap).map(a => ({ ...a, historico: a.historico || [] }));
       list.sort((x, y) => (y.atualizadoEm || '').localeCompare(x.atualizadoEm || ''));
-      buildSecIndex(list);
-      store.set({ assets: list, conn: 'live' });
+      const visiveis = list.filter(a => !a.emMapeamento);
+      buildSecIndex(visiveis);
+      store.set({ assets: visiveis, allAssets: list, conn: 'live' });
     }, err => { clearTimeout(timer); store.set({ conn: 'error', connError: friendly(err) }); });
     this.unsubL = db.collection('licencas').onSnapshot(snap => {
       const list = docsFrom(snap).map(l => ({ ...l, historico: l.historico || [], zeevs: l.zeevs || [] }));
@@ -1189,7 +1194,7 @@ const Repo = {
   async backup(acessos) {
     const dados = {
       formato: 'inventario-europa', versao: 1, geradoEm: nowIso(), geradoPor: store.state.authUser?.email || null,
-      ativos: store.state.assets.map(clean),
+      ativos: store.state.allAssets.map(clean),
       colaboradores: store.state.people.map(clean),
       zeevs: store.state.zeevs.map(clean),
       licencas: store.state.licencas.map(clean),
@@ -1212,7 +1217,7 @@ const Repo = {
       ...(dados.zeevs || []).map(z => ['zeevs', z.id, z]),
       ...(dados.licencas || []).map(l => ['licencas', l.id, l]),
       ...(dados.licencasChaves || []).map(c => ['licencas_chaves', c.id, { chave: c.chave }]),
-    ].filter(([col, id]) => !dados.parcial || ({ ativos: store.state.assets, colaboradores: store.state.people, zeevs: store.state.zeevs, licencas: store.state.licencas }[col] || []).some(x => x.id === String(id)))
+    ].filter(([col, id]) => !dados.parcial || ({ ativos: store.state.allAssets, colaboradores: store.state.people, zeevs: store.state.zeevs, licencas: store.state.licencas }[col] || []).some(x => x.id === String(id)))
      .map(([col, id, d]) => { const { id: _i, ...rest } = d; return [col, String(id), ['colaboradores', 'licencas_chaves'].includes(col) ? rest : { ...rest, id: String(id) }]; });
     for (let i = 0; i < escritas.length; i += 400) {
       const lote = this.db.batch();
@@ -1222,13 +1227,25 @@ const Repo = {
     }
     return escritas.length;
   },
+  /** Atualiza vários ativos de uma vez (só os campos do patch), em lotes. */
+  async atualizarLote(lista, patch, onProgress) {
+    if (!isAdmin()) { toast('Só administradores fazem correções em lote.', true); return 0; }
+    if (!this.db) throw new Error('sem conexão com o banco');
+    for (let i = 0; i < lista.length; i += 200) {
+      const lote = this.db.batch();
+      lista.slice(i, i + 200).forEach(a => lote.update(this.db.doc('ativos/' + a.id), patch(a)));
+      await lote.commit();
+      onProgress?.(Math.min(i + 200, lista.length), lista.length);
+    }
+    return lista.length;
+  },
   async create(asset) {
     const id = 'a-' + (crypto.randomUUID?.() || Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 12);
     const rec = { ...asset, id, criadoEm: nowIso(), atualizadoEm: nowIso(), atualizadoPor: store.state.meId || null,
       historico: [{ tipo: 'cadastro', data: nowIso(), titulo: 'Cadastrado no sistema', autorId: store.state.meId || null, autorNome: store.state.authUser?.nome || null, para: { status: asset.status, etapa: asset.etapa } }] };
     if (!canEdit()) { this.readOnly(); return null; }
     if (!this.db) { toast('Sem conexão com o banco: o cadastro não foi salvo.', true); return null; }
-    try { await this.db.doc('ativos/' + id).set(clean(rec)); const list = [rec, ...store.state.assets]; buildSecIndex(list); store.set({ assets: list }); return rec; }
+    try { await this.db.doc('ativos/' + id).set(clean(rec)); const list = [rec, ...store.state.assets]; buildSecIndex(list); store.set({ assets: list, allAssets: [rec, ...store.state.allAssets] }); return rec; }
     catch (e) { toast(`Não foi possível cadastrar: ${e?.message || e}`, true); return null; }
   },
 };
@@ -1573,6 +1590,7 @@ const COLS = [
   ['tombamento', 'Tombamento'], ['tipo', 'Equipamento'], ['status', 'Status'], ['etapa', 'Onde está'], ['pessoa', 'Com / para'], ['serial', 'Serial'], ['atualizadoEm', 'Atualizado'],
 ];
 function Inventory({ assets, open, query, setQuery }) {
+  const ocultos = useStore(s => s.allAssets.length - s.assets.length);
   const [cat, setCat] = useState(() => lerParams().get('tipo') || memoriaInv.tipo);
   const [showBaixados, setShowBaixados] = useState(() => lerParams().has('baixados') ? lerParams().get('baixados') === '1' : memoriaInv.baixados);
   useEffect(() => { memoriaInv.tipo = cat; memoriaInv.baixados = showBaixados; gravarParams('inventario', { q: query.trim(), tipo: cat === 'todos' ? '' : cat, baixados: showBaixados ? '1' : '' }); }, [query, cat, showBaixados]);
@@ -1622,7 +1640,7 @@ function Inventory({ assets, open, query, setQuery }) {
         <label class="chip" style=${{ cursor: 'pointer' }}><input id="mostrar-baixados" type="checkbox" checked=${showBaixados} onChange=${e => setShowBaixados(e.target.checked)} /> Mostrar baixados</label>
       </div>
     </div>
-    ${!assets.length ? html`<${EmptyState} />` : !rows.length ? html`<div class="panel empty"><h2>Nada encontrado</h2><p>Nenhum equipamento combina com “${query}”. Tente o tombamento com 6 dígitos, parte do serial ou o nome da pessoa.</p><button class="btn" onClick=${() => { setQuery(''); setCat('todos'); }}>Limpar busca</button></div>` : html`
+    ${!assets.length ? html`<${EmptyState} />` : !rows.length ? html`<div class="panel empty"><h2>Nada encontrado</h2><p>Nenhum equipamento combina com “${query}”. Tente o tombamento com 6 dígitos, parte do serial ou o nome da pessoa.${ocultos ? ' Aparelhos ocultos durante o mapeamento não aparecem na busca.' : ''}</p><button class="btn" onClick=${() => { setQuery(''); setCat('todos'); }}>Limpar busca</button></div>` : html`
     <div class="table-wrap">
       <table>
         <thead><tr>${COLS.map(([k, l]) => html`<th aria-sort=${sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : null}><button onClick=${() => setSort([k, sort[0] === k ? -sort[1] : 1])}>${l}${sort[0] === k ? (sort[1] > 0 ? ' ↑' : ' ↓') : ''}</button></th>`)}</tr></thead>
@@ -1640,7 +1658,7 @@ function Inventory({ assets, open, query, setQuery }) {
       </table>
       ${rows.length > limit && html`<div class="more"><button class="btn" onClick=${() => setLimit(limit + 100)}>Mostrar mais (${rows.length - limit} restantes)</button></div>`}
     </div>
-    <div class="muted num" style=${{ fontSize: '12.5px' }}>${rows.length} de ${base.length} equipamentos</div>`}`;
+    <div class="muted num" style=${{ fontSize: '12.5px' }}>${rows.length} de ${base.length} equipamentos${ocultos ? ` · ${ocultos} ${ocultos === 1 ? 'aparelho oculto' : 'aparelhos ocultos'} durante o mapeamento` : ''}</div>`}`;
 }
 
 /* ---------------- Reparos (quadro) ---------------- */
@@ -1703,7 +1721,7 @@ function Drawer({ asset: a, onClose, open }) {
     ['Projeto', a.projeto], ['Centro de custo', a.centroCusto], ['Agente Apex One', a.apexone], ['Tombamentos anteriores', (a.tombamentosAnteriores || []).join(', ')],
     ['Observações', a.observacoes],
   ].filter(([, v]) => v != null && v !== '');
-  const allAssets = useStore(s => s.assets);
+  const allAssets = useStore(s => s.allAssets);
   const secs = (a.secundarias || []).map(t => ({ t, x: allAssets.find(y => y.tombamento === t) }));
   const prim = primaryOf(a);
   const rp = a.reparo || {};
@@ -1737,9 +1755,9 @@ function Drawer({ asset: a, onClose, open }) {
         <div class="section-t"><h2>${secs.length ? 'Máquinas secundárias' : 'Máquina secundária'}</h2></div>
         ${prim && html`<p style=${{ margin: '0 0 8px', fontSize: '13px' }}>Esta é a máquina secundária de <b>${prim.responsavel || 'colaborador sem nome'}</b>. Principal: <button class="link mono" onClick=${() => open(prim.id)}>${prim.tombamento}</button> (${assetName(prim)}).</p>`}
         ${!prim && a.principalExterna && html`<p style=${{ margin: '0 0 8px', fontSize: '13px' }}>Máquina secundária. A principal é <b>${a.principalExterna}</b>.</p>`}
-        ${secs.length > 0 && html`<div class="sec-list">${secs.map(({ t, x }) => x
+        ${secs.length > 0 && html`<div class="sec-list">${secs.map(({ t, x }) => x && !x.emMapeamento
           ? html`<button class="li" onClick=${() => open(x.id)}><span class="mono">${t}</span><span style=${{ minWidth: 0 }}><div class="t">${assetName(x)}</div><div class="d">${[ETAPA[x.etapa]?.label, x.responsavel && x.responsavel !== a.responsavel ? 'com ' + x.responsavel : null].filter(Boolean).join(' · ')}</div></span><${StatusPill} s=${x.status} /></button>`
-          : html`<div class="li" style=${{ cursor: 'default' }}><span class="mono">${t}</span><span class="muted" style=${{ fontSize: '12.5px' }}>Não cadastrada no inventário</span><span></span></div>`)}</div>`}
+          : html`<div class="li" style=${{ cursor: 'default' }}><span class="mono">${t}</span><span class="muted" style=${{ fontSize: '12.5px' }}>${x ? `${assetName(x)}: oculta durante o mapeamento` : 'Não cadastrada no inventário'}</span><span></span></div>`)}</div>`}
       </section>`}
       ${rrows.length > 0 && html`<section><div class="section-t"><h2>Reparo atual</h2></div><dl class="dl">${rrows.map(([k, v]) => html`<dt>${k}</dt><dd class=${['O.S.', 'Chamado Zeev', 'Nota fiscal'].includes(k) ? 'mono' : ''}>${v}</dd>`)}</dl></section>`}
       <section>
@@ -1791,8 +1809,12 @@ function validateAsset(v, assets, selfId) {
   const e = {};
   if (!String(v.tipo || '').trim()) e.tipo = 'Informe o modelo.';
   if (v.tombamento && !/^\d{6}$/.test(v.tombamento)) e.tombamento = 'Use 6 dígitos, com zeros à esquerda (ex.: 018880).';
-  if (v.tombamento && assets.some(a => a.id !== selfId && a.tombamento === v.tombamento)) e.tombamento = 'Já existe um equipamento com este tombamento.';
-  if (v.serial && assets.some(a => a.id !== selfId && a.serial && a.serial.toUpperCase() === v.serial.toUpperCase())) e.serial = 'Já existe um equipamento com este serial.';
+  const lista = store.state.allAssets.length ? store.state.allAssets : assets;
+  const oculto = x => x?.emMapeamento ? ' Ele está oculto durante o mapeamento; um administrador pode mostrá-lo de novo em Administração.' : '';
+  const dupT = v.tombamento && lista.find(a => a.id !== selfId && a.tombamento === v.tombamento);
+  if (dupT) e.tombamento = 'Já existe um equipamento com este tombamento.' + oculto(dupT);
+  const dupS = v.serial && lista.find(a => a.id !== selfId && a.serial && a.serial.toUpperCase() === v.serial.toUpperCase());
+  if (dupS) e.serial = 'Já existe um equipamento com este serial.' + oculto(dupS);
   if (!v.tombamento && !v.serial && !v.imei) e.serial = 'Informe ao menos tombamento, serial ou IMEI.';
   if ((v.secundarias || []).includes(v.tombamento)) e.secundarias = 'A máquina não pode ser secundária dela mesma.';
   const other = (v.secundarias || []).map(t => [t, SEC_INDEX.get(t)]).find(([, p]) => p && p.id !== selfId);
@@ -2326,6 +2348,91 @@ function LicNudge() {
   return html`<div class="banner"><b>${n} ${n === 1 ? 'licença vence' : 'licenças vencem'} nos próximos 30 dias.</b><span>Veja em Licenças → Renovações do mês e abra o Zeev de renovação. <a href="#licencas">Abrir licenças</a></span></div>`;
 }
 
+/* ---------------- Correção de dados (só administradores) ---------------- */
+const FV = () => firebase.firestore.FieldValue;
+const autorEv = () => ({ data: nowIso(), autorId: store.state.meId || null, autorNome: store.state.authUser?.nome || null });
+/** Reparo em andamento volta para "No suporte"; os dados do reparo ficam guardados em reparoAnterior e no histórico. */
+function patchZerarReparo(a) {
+  const r = a.reparo || {};
+  const texto = [`Estava em “${ETAPA[a.etapa]?.label || a.etapa}”`, a.fornecedor && `assistência ${a.fornecedor}`, r.os && `O.S. ${r.os}`,
+    r.orcamento && `orçamento ${fmtMoney(r.orcamento)}`, r.cobertura && `cobertura ${r.cobertura}`, r.chamado && `Zeev ${r.chamado}`].filter(Boolean).join(' · ');
+  return {
+    etapa: 'suporte',
+    reparo: r.defeito ? { defeito: r.defeito } : FV().delete(),
+    fornecedor: FV().delete(),
+    reparoAnterior: clean({ etapa: a.etapa, fornecedor: a.fornecedor || null, ...r, removidoEm: nowIso() }),
+    atualizadoEm: nowIso(), atualizadoPor: store.state.meId || null,
+    historico: FV().arrayUnion(clean({ ...autorEv(), tipo: 'nota', titulo: 'Reparo removido na correção de dados', texto, de: { status: a.status, etapa: a.etapa }, para: { status: a.status, etapa: 'suporte' } })),
+  };
+}
+const patchOcultar = () => ({
+  emMapeamento: true, emMapeamentoDesde: nowIso(), atualizadoEm: nowIso(), atualizadoPor: store.state.meId || null,
+  historico: FV().arrayUnion(clean({ ...autorEv(), tipo: 'nota', titulo: 'Oculto durante o mapeamento', texto: 'Fica fora do inventário até a equipe confirmar onde está e corrigir os dados.' })),
+});
+const patchMostrar = () => ({
+  emMapeamento: FV().delete(), emMapeamentoDesde: FV().delete(), atualizadoEm: nowIso(), atualizadoPor: store.state.meId || null,
+  historico: FV().arrayUnion(clean({ ...autorEv(), tipo: 'nota', titulo: 'Voltou ao inventário depois do mapeamento' })),
+});
+
+function CatPick({ itens, sel, setSel, idp }) {
+  const cats = Object.entries(itens.reduce((m, a) => (m[a.categoria] = (m[a.categoria] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1]);
+  return html`<div class="fix-cats" role="group" aria-label="Tipos de aparelho">${cats.map(([k, n]) => html`<label class="fix-cat"><input type="checkbox" id=${idp + k} checked=${sel[k] ?? true} onChange=${e => setSel({ ...sel, [k]: e.target.checked })} />${CATEG[k] || k}<span class="n">${n}</span></label>`)}</div>`;
+}
+
+function Correcoes() {
+  const allAssets = useStore(s => s.allAssets);
+  const emReparo = useMemo(() => allAssets.filter(isRepair), [allAssets]);
+  const naoMac = useMemo(() => allAssets.filter(a => !a.emMapeamento && a.categoria !== 'notebook'), [allAssets]);
+  const ocultos = useMemo(() => allAssets.filter(a => a.emMapeamento), [allAssets]);
+  const [selOc, setSelOc] = useState({});
+  const [selMo, setSelMo] = useState({});
+  const paraOcultar = naoMac.filter(a => selOc[a.categoria] ?? true);
+  const paraMostrar = ocultos.filter(a => selMo[a.categoria] ?? true);
+  const [confirm, setConfirm] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const [msg, setMsg] = useState({});
+  const porEtapa = REPAIR_STAGES.map(s => [s, emReparo.filter(a => a.etapa === s).length]).filter(([, n]) => n);
+  const run = async (tipo, lista, patch, feito) => {
+    if (!lista.length) return;
+    if (confirm !== tipo) { setConfirm(tipo); return; }
+    setConfirm(null); setBusy(tipo);
+    try {
+      const n = await Repo.atualizarLote(lista, patch, (i, t) => setMsg(m => ({ ...m, [tipo]: `Gravando… ${i} de ${t}` })));
+      setMsg(m => ({ ...m, [tipo]: feito(n) })); toast(feito(n));
+    } catch (e) { setMsg(m => ({ ...m, [tipo]: `Parou no meio: ${e?.message || e}. Clique de novo para terminar; o que já foi gravado não se repete.` })); }
+    setBusy(null);
+  };
+  const botao = (tipo, n, label, confirmar) => html`<button class=${'btn ' + (confirm === tipo ? 'danger' : 'primary')} disabled=${!n || !!busy} onClick=${tipo === 'reparos' ? zerar : tipo === 'ocultar' ? ocultar : mostrar} onBlur=${() => setConfirm(c => c === tipo ? null : c)}>${busy === tipo ? 'Gravando…' : confirm === tipo ? confirmar : label}</button>`;
+  const zerar = () => run('reparos', emReparo, patchZerarReparo, n => `${n} ${n === 1 ? 'reparo removido' : 'reparos removidos'}. A aba Reparos está zerada.`);
+  const ocultar = () => run('ocultar', paraOcultar, patchOcultar, n => `${n} ${n === 1 ? 'aparelho oculto' : 'aparelhos ocultos'} durante o mapeamento.`);
+  const mostrar = () => run('mostrar', paraMostrar, patchMostrar, n => `${n} ${n === 1 ? 'aparelho voltou' : 'aparelhos voltaram'} ao inventário.`);
+  return html`<section class="panel">
+    <div class="panel-h"><h2>Correção de dados</h2></div>
+    <div class="panel-b stack">
+      <h3>Zerar reparos</h3>
+      <p style=${{ margin: 0 }}>${emReparo.length ? html`Há <b>${emReparo.length}</b> ${emReparo.length === 1 ? 'equipamento' : 'equipamentos'} no fluxo de reparo (${porEtapa.map(([s, n]) => `${n} em “${ETAPA[s].label.toLowerCase()}”`).join(', ')}). Todos voltam para “No suporte”, com o mesmo status. O defeito continua na ficha, e assistência, O.S. e orçamento ficam guardados no histórico de cada um.` : 'Nenhum equipamento no fluxo de reparo. A aba Reparos está zerada.'}</p>
+      <div class="backup-row">${botao('reparos', emReparo.length, `Zerar ${emReparo.length} ${emReparo.length === 1 ? 'reparo' : 'reparos'}`, `Confirmar: tirar ${emReparo.length} do fluxo de reparo`)}</div>
+      ${msg.reparos && html`<p role="status" class="muted" style=${{ margin: 0, fontSize: '13px' }}>${msg.reparos}</p>`}
+    </div>
+    <div class="panel-b stack" style=${{ borderTop: '1px solid var(--line)' }}>
+      <h3>Ocultar aparelhos que não são MacBook</h3>
+      ${naoMac.length ? html`<p style=${{ margin: 0 }}>Os aparelhos marcados saem do inventário, do painel, das pendências e da busca enquanto a equipe mapeia onde eles estão. Nada é apagado: os dados ficam guardados e entram no backup.</p>
+        <${CatPick} itens=${naoMac} sel=${selOc} setSel=${setSelOc} idp="oc-" />
+        <div class="backup-row">${botao('ocultar', paraOcultar.length, `Ocultar ${paraOcultar.length} ${paraOcultar.length === 1 ? 'aparelho' : 'aparelhos'}`, `Confirmar: ocultar ${paraOcultar.length}`)}</div>`
+        : html`<p class="muted" style=${{ margin: 0 }}>Só há MacBooks visíveis no inventário.</p>`}
+      ${msg.ocultar && html`<p role="status" class="muted" style=${{ margin: 0, fontSize: '13px' }}>${msg.ocultar}</p>`}
+    </div>
+    ${(ocultos.length > 0 || msg.mostrar) && html`<div class="panel-b stack" style=${{ borderTop: '1px solid var(--line)' }}>
+      <h3>Aparelhos em mapeamento</h3>
+      ${ocultos.length ? html`<p style=${{ margin: 0 }}><b>${ocultos.length}</b> ${ocultos.length === 1 ? 'aparelho está oculto' : 'aparelhos estão ocultos'}. Quando o mapeamento de um tipo terminar, corrija os dados e mostre de novo.</p>
+        <${CatPick} itens=${ocultos} sel=${selMo} setSel=${setSelMo} idp="mo-" />
+        <div class="backup-row">${botao('mostrar', paraMostrar.length, `Mostrar ${paraMostrar.length} de novo`, `Confirmar: mostrar ${paraMostrar.length}`)}</div>`
+        : html`<p class="muted" style=${{ margin: 0 }}>Nenhum aparelho oculto.</p>`}
+      ${msg.mostrar && html`<p role="status" class="muted" style=${{ margin: 0, fontSize: '13px' }}>${msg.mostrar}</p>`}
+    </div>`}
+  </section>`;
+}
+
 /* ---------------- Administração: acessos e backup ---------------- */
 const diasDesde = iso => iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 864e5) : null;
 function BackupNudge() {
@@ -2337,7 +2444,7 @@ function BackupNudge() {
 }
 
 function Admin() {
-  const { authUser, assets, people, zeevs, licencas, backupInfo } = useStore(s => s);
+  const { authUser, allAssets: assets, people, zeevs, licencas, backupInfo } = useStore(s => s);
   const me = (authUser.email || '').toLowerCase();
   const dom = window.DOMINIO_PERMITIDO || '';
   const [acessos, setAcessos] = useState(null);
@@ -2397,7 +2504,7 @@ function Admin() {
   const admins = (acessos || []).filter(a => a.papel === 'admin').length;
 
   return html`
-    <${PageHead} title="Administração" sub="Quem pode usar o inventário e cópias de segurança dos dados. Só administradores veem esta página." />
+    <${PageHead} title="Administração" sub="Quem pode usar o inventário, cópias de segurança e correção de dados. Só administradores veem esta página." />
     <div class="admin-grid">
       <section class="panel">
         <div class="panel-h"><h2>Acessos</h2><span class="muted num">${acessos ? acessos.length + ' pessoas' : ''}</span></div>
@@ -2443,6 +2550,8 @@ function Admin() {
           ${restoreMsg && html`<p role="status" style=${{ margin: 0, fontSize: '13px' }}>${restoreMsg}</p>`}
         </div>
       </section>
+
+      <${Correcoes} />
     </div>`;
 }
 
