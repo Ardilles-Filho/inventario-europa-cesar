@@ -569,6 +569,61 @@ tbody tr:focus-visible td { background: var(--accent-soft); }
   .tema-mobile { display: none !important; }
   .drawer { border-radius: 0; }
 }
+/* ---------- Tarefas (kanban) ---------- */
+.tfilters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 10px; align-items: end; }
+.tfilters .field input, .tfilters .field select { height: 38px; }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--fg); font-weight: 600; box-shadow: var(--shadow); }
+.tboard { grid-template-columns: repeat(4, minmax(250px, 1fr)); align-items: start; }
+.tboard .col { min-height: 140px; transition: outline-color .15s; outline: 2px dashed transparent; outline-offset: -2px; }
+.tboard .col.drop-on { outline-color: var(--accent); background: var(--accent-soft); }
+.tcard { gap: 7px; }
+.tcard[draggable="true"] { cursor: grab; }
+.tcard:active { cursor: grabbing; }
+.tproc { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ttitle { font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.twait { font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 3px 8px; align-self: flex-start; }
+.trefs { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--fg-2); }
+.tmeta { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.avatar.sm { width: 22px; height: 22px; font-size: 10px; }
+.tck { font-variant-numeric: tabular-nums; }
+.tck.done { color: var(--ok); font-weight: 600; }
+.qtag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+.qtag.agora { color: var(--bad); } .qtag.agendar { color: var(--info); } .qtag.delegar { color: var(--warn); } .qtag.depois { color: var(--mute); }
+.tprio { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.tprio legend { font-size: 13px; font-weight: 600; padding: 0 4px; }
+.tcheck { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13.5px; cursor: pointer; }
+.tcheck input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.tcheck .muted { font-size: 12.5px; }
+.tprio-out { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; background: var(--surface); border-radius: 8px; padding: 8px 10px; }
+.tbar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+.tbar i { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .2s; }
+.tlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tlist li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.tlist li:first-child { border-top: 0; }
+.tlist li > .muted { font-size: 12px; white-space: nowrap; }
+.tlist label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; }
+.tlist input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--ok); }
+.tlist span.ok { color: var(--muted); text-decoration: line-through; }
+.tadd { display: flex; gap: 8px; margin-top: 10px; }
+.tadd input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+.tglpi { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.tglpi label { font-size: 13px; color: var(--muted); }
+.tglpi input { width: 150px; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-family: var(--mono); }
+.tmatrix { display: flex; flex-direction: column; gap: 10px; }
+.mx-ax { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.mx-ax span:first-child { grid-column: 2; }
+.mx-row { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+.mx-side { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 14px; }
+.mx-q { background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--mute); border-radius: var(--r); min-width: 0; overflow: hidden; }
+.mx-q.agora { border-top-color: var(--bad); } .mx-q.agendar { border-top-color: var(--info); } .mx-q.delegar { border-top-color: var(--warn); }
+.mx-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.mx-q .li { padding: 8px 14px; }
+@media (max-width: 760px) {
+  .tfilters { grid-template-columns: minmax(0, 1fr); }
+  .mx-ax { display: none; }
+  .mx-row { grid-template-columns: minmax(0, 1fr); }
+  .mx-side { padding-top: 4px; }
+}
 </style>
 
 <div id="app"></div>
@@ -933,7 +988,7 @@ function applySearch(list, parsed) {
    2. DADOS — repositório sobre o banco compartilhado do artefato
    ================================================================ */
 const store = {
-  state: { authReady: false, authUser: null, authError: null, role: null, roleChecked: false, backupInfo: null, assets: [], allAssets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, chaves: {}, conn: 'connecting', connError: null, meId: null, names: {}, meta: null, toasts: [] },
+  state: { authReady: false, authUser: null, authError: null, role: null, roleChecked: false, backupInfo: null, assets: [], allAssets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, tarefas: [], tarefasLoaded: false, chaves: {}, conn: 'connecting', connError: null, meId: null, names: {}, meta: null, toasts: [] },
   subs: new Set(),
   set(patch) { this.state = { ...this.state, ...patch }; this.subs.forEach(f => f()); },
 };
@@ -962,7 +1017,7 @@ const Repo = {
   init() {
     const auth = firebase.auth();
     auth.onAuthStateChanged(async u => {
-      if (!u) { this.stopRole(); this.stop(); store.set({ authReady: true, authUser: null, role: null, roleChecked: false, assets: [], allAssets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, chaves: {}, conn: 'connecting' }); return; }
+      if (!u) { this.stopRole(); this.stop(); store.set({ authReady: true, authUser: null, role: null, roleChecked: false, assets: [], allAssets: [], people: [], peopleLoaded: false, zeevs: [], zeevsLoaded: false, licencas: [], licencasLoaded: false, tarefas: [], tarefasLoaded: false, chaves: {}, conn: 'connecting' }); return; }
       const dom = (window.DOMINIO_PERMITIDO || '').toLowerCase();
       if (dom && !(u.email || '').toLowerCase().endsWith('@' + dom)) {
         await auth.signOut();
@@ -999,7 +1054,7 @@ const Repo = {
   },
   signOut() { firebase.auth().signOut(); },
   readOnly() { toast('Seu acesso é só de leitura. Peça a um administrador para virar editor.', true); },
-  stop() { this.unsub?.(); this.unsubPeople?.(); this.unsubBackup?.(); this.unsubZ?.(); this.unsubL?.(); this.unsub = this.unsubPeople = this.unsubBackup = this.unsubZ = this.unsubL = null; this.db = null; },
+  stop() { this.unsub?.(); this.unsubPeople?.(); this.unsubBackup?.(); this.unsubZ?.(); this.unsubL?.(); this.unsubT?.(); this.unsub = this.unsubPeople = this.unsubBackup = this.unsubZ = this.unsubL = this.unsubT = null; this.db = null; },
   start() {
     this.stop();
     const db = firebase.firestore(); this.db = db;
@@ -1021,6 +1076,10 @@ const Repo = {
       const list = docsFrom(snap).map(z => ({ ...z, historico: z.historico || [], aprovadores: z.aprovadores || [] }));
       store.set({ zeevs: list, zeevsLoaded: true });
     }, () => store.set({ zeevsLoaded: true }));
+    this.unsubT = db.collection('tarefas').onSnapshot(snap => {
+      const list = docsFrom(snap).map(t => ({ ...t, historico: t.historico || [], checklist: t.checklist || [], coluna: COLUNAS[t.coluna] ? t.coluna : 'afazer' }));
+      store.set({ tarefas: list, tarefasLoaded: true });
+    }, () => store.set({ tarefasLoaded: true }));
     this.unsubPeople = db.collection('colaboradores').onSnapshot(snap => {
       const list = docsFrom(snap).filter(p => p.nome).sort((x, y) => x.nome.localeCompare(y.nome, 'pt-BR'));
       store.set({ people: list, peopleLoaded: true });
@@ -1076,6 +1135,33 @@ const Repo = {
     if (!this.db) return false;
     try { await this.db.doc('colaboradores/' + p.id).delete(); return true; }
     catch (e) { toast(`Não foi possível remover: ${e?.message || e}`, true); return false; }
+  },
+  /** Mesma lógica de commit, para a coleção de tarefas. */
+  async commitTarefa(t, patch, ev) {
+    if (!canEdit()) { this.readOnly(); return false; }
+    if (!this.db) { toast('Sem conexão com o banco: a alteração não foi salva.', true); return false; }
+    if (this.writing.get(t.id)) { toast('Aguarde: a alteração anterior ainda está sendo salva.'); return false; }
+    const before = store.state.tarefas;
+    const next = { ...t, ...patch, atualizadoEm: nowIso(), atualizadoPor: store.state.meId || null };
+    delete next._hay;
+    if (ev) next.historico = [...(t.historico || []), { data: nowIso(), autorId: store.state.meId || null, autorNome: store.state.authUser?.nome || null, ...Object.fromEntries(Object.entries(ev).filter(([, v]) => v != null && v !== '')) }];
+    store.set({ tarefas: [next, ...before.filter(x => x.id !== t.id)] });
+    this.writing.set(t.id, true);
+    try { await this.db.doc('tarefas/' + t.id).set(clean(next)); return true; }
+    catch (e) {
+      store.set({ tarefas: before });
+      toast(/not_granted|permission|denied|forbidden/i.test(String(e?.code || e?.message)) ? 'Você só tem acesso de leitura.' : `Não foi possível salvar: ${e?.message || e}`, true);
+      return false;
+    } finally { this.writing.delete(t.id); }
+  },
+  async createTarefa(dados) {
+    if (!canEdit()) { this.readOnly(); return null; }
+    if (!this.db) { toast('Sem conexão com o banco: a tarefa não foi salva.', true); return null; }
+    const id = 't-' + (crypto.randomUUID?.() || Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 12);
+    const rec = { ...dados, id, arquivada: false, criadoEm: nowIso(), atualizadoEm: nowIso(), atualizadoPor: store.state.meId || null, criadoPor: store.state.authUser?.email || null,
+      historico: [{ tipo: 'cadastro', data: nowIso(), titulo: 'Tarefa criada', texto: PROCESSOS[dados.processo]?.label || null, autorId: store.state.meId || null, autorNome: store.state.authUser?.nome || null }] };
+    try { await this.db.doc('tarefas/' + id).set(clean(rec)); store.set({ tarefas: [rec, ...store.state.tarefas.filter(x => x.id !== id)] }); return rec; }
+    catch (e) { toast(`Não foi possível criar a tarefa: ${e?.message || e}`, true); return null; }
   },
   /** Mesma lógica de commit, para a coleção de Zeevs. */
   async commitZeev(z, patch, ev) {
@@ -1197,6 +1283,7 @@ const Repo = {
       ativos: store.state.allAssets.map(clean),
       colaboradores: store.state.people.map(clean),
       zeevs: store.state.zeevs.map(clean),
+      tarefas: store.state.tarefas.map(clean),
       licencas: store.state.licencas.map(clean),
       licencasChaves: Object.entries(store.state.chaves).map(([id, c]) => ({ id, chave: c.chave })),
       acessos: (acessos || []).map(clean),
@@ -1215,9 +1302,10 @@ const Repo = {
       ...dados.ativos.map(a => ['ativos', a.id, a]),
       ...dados.colaboradores.map(c => ['colaboradores', c.id, c]),
       ...(dados.zeevs || []).map(z => ['zeevs', z.id, z]),
+      ...(dados.tarefas || []).map(t => ['tarefas', t.id, t]),
       ...(dados.licencas || []).map(l => ['licencas', l.id, l]),
       ...(dados.licencasChaves || []).map(c => ['licencas_chaves', c.id, { chave: c.chave }]),
-    ].filter(([col, id]) => !dados.parcial || ({ ativos: store.state.allAssets, colaboradores: store.state.people, zeevs: store.state.zeevs, licencas: store.state.licencas }[col] || []).some(x => x.id === String(id)))
+    ].filter(([col, id]) => !dados.parcial || ({ ativos: store.state.allAssets, colaboradores: store.state.people, zeevs: store.state.zeevs, tarefas: store.state.tarefas, licencas: store.state.licencas }[col] || []).some(x => x.id === String(id)))
      .map(([col, id, d]) => { const { id: _i, ...rest } = d; return [col, String(id), ['colaboradores', 'licencas_chaves'].includes(col) ? rest : { ...rest, id: String(id) }]; });
     for (let i = 0; i < escritas.length; i += 400) {
       const lote = this.db.batch();
@@ -1253,7 +1341,7 @@ const Repo = {
 /* ================================================================
    3. ROTEAMENTO por hash (#painel, #inventario, #reparos ...)
    ================================================================ */
-const ROUTES = ['painel', 'inventario', 'reparos', 'zeevs', 'licencas', 'qualidade', 'colaboradores', 'admin'];
+const ROUTES = ['painel', 'tarefas', 'inventario', 'reparos', 'zeevs', 'licencas', 'qualidade', 'colaboradores', 'admin'];
 function useRoute() {
   const get = () => { const h = location.hash.replace('#', '').split('?')[0]; return ROUTES.includes(h) ? h : 'painel'; };
   const [r, setR] = useState(get());
@@ -1277,6 +1365,7 @@ function gravarParams(rota, obj) {
 const Icon = ({ n, s = 16 }) => {
   const p = {
     painel: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+    tarefas: 'M4 4h4.5v16H4zM10 4h4.5v10H10zM16 4h4v12.5h-4z',
     inventario: 'M4 6h16M4 12h16M4 18h10',
     reparos: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',
     qualidade: 'M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7zM9 12l2 2 4-4',
@@ -1377,7 +1466,7 @@ function App() {
 
 function Shell() {
   const rawRoute = useRoute();
-  const { assets, conn, toasts, people, authUser, role, zeevs, licencas } = useStore(s => s);
+  const { assets, conn, toasts, people, authUser, role, zeevs, licencas, tarefas } = useStore(s => s);
   const route = rawRoute === 'admin' && role !== 'admin' ? 'painel' : rawRoute;
   const editor = role === 'editor' || role === 'admin';
   const [openId, setOpenId] = useState(null);
@@ -1387,6 +1476,9 @@ function Shell() {
   const [zeevPreset, setZeevPreset] = useState(null);
   const [openLicId, setOpenLicId] = useState(null);
   const [creatingLic, setCreatingLic] = useState(false);
+  const [openTarefaId, setOpenTarefaId] = useState(null);
+  const [novaTarefa, setNovaTarefa] = useState(null);
+  const tUrg = useMemo(() => tarefas.filter(t => !t.arquivada && t.coluna !== 'concluido' && (quadDe(t) === 'agora' || tAtrasada(t))).length, [tarefas]);
   useEffect(() => { if (role === 'admin') return Repo.watchChaves(); }, [role]);
   const licVence = useMemo(() => licencas.filter(l => licStatus(l) === 'vence').reduce((s, l) => s + (l.quantidade || 1), 0), [licencas]);
   const zPend = useMemo(() => zeevs.filter(z => z.situacao === 'pendente').length, [zeevs]);
@@ -1403,7 +1495,7 @@ function Shell() {
   useEffect(() => {
     const k = e => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchRef.current?.focus(); }
-      if (e.key === 'Escape') { setOpenId(null); setCreating(false); setOpenZeevId(null); setCreatingZeev(false); setOpenLicId(null); setCreatingLic(false); }
+      if (e.key === 'Escape') { setOpenId(null); setCreating(false); setOpenZeevId(null); setCreatingZeev(false); setOpenLicId(null); setCreatingLic(false); setOpenTarefaId(null); setNovaTarefa(null); }
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, []);
@@ -1420,8 +1512,13 @@ function Shell() {
     setOpenLicId(null); setCreatingZeev(true);
   }, []);
   const openZeevObj = zeevs.find(z => z.id === openZeevId);
+  const openTarefaObj = tarefas.find(t => t.id === openTarefaId);
+  const abrirTarefa = useCallback(id => { setOpenId(null); setOpenZeevId(null); setOpenLicId(null); setOpenTarefaId(id); }, []);
+  const criarTarefa = useCallback(preset => { setOpenId(null); setOpenZeevId(null); setOpenTarefaId(null); setNovaTarefa(preset || {}); }, []);
+  const abrirAtivoDaTarefa = useCallback(id => { setOpenTarefaId(null); setOpenId(id); }, []);
+  const abrirZeevPorNumero = useCallback(num => { const z = store.state.zeevs.find(x => x.numero === num); if (!z) { toast(`O Zeev ${num} ainda não está registrado na página Zeevs.`, true); return; } setOpenTarefaId(null); setOpenZeevId(z.id); }, []);
   const nav = [
-    ['painel', 'Painel', null], ['inventario', 'Inventário', active.length],
+    ['painel', 'Painel', null], ['tarefas', 'Tarefas', tUrg || null], ['inventario', 'Inventário', active.length],
     ['reparos', 'Reparos', repairCount], ['zeevs', 'Zeevs', zPend], ['licencas', 'Licenças', licVence || null], ['qualidade', 'Pendências', flags], ['colaboradores', 'Colaboradores', people.length],
     ...(role === 'admin' ? [['admin', 'Administração', null]] : []),
   ];
@@ -1453,6 +1550,7 @@ function Shell() {
       <main class="content">
         <${ConnBanner} conn=${conn} />
         ${route === 'painel' && html`<${Dashboard} assets=${assets} open=${open} setQuery=${setQuery} />`}
+        ${route === 'tarefas' && html`<${Tarefas} tarefas=${tarefas} open=${abrirTarefa} onNew=${criarTarefa} />`}
         ${route === 'inventario' && html`<${Inventory} assets=${assets} open=${open} query=${query} setQuery=${setQuery} />`}
         ${route === 'reparos' && html`<${Repairs} assets=${assets} open=${open} />`}
         ${route === 'qualidade' && html`<${Quality} assets=${assets} open=${open} />`}
@@ -1464,7 +1562,7 @@ function Shell() {
     </div>
   </div>
   <nav class="bottom-nav" aria-label="Seções">
-    ${nav.slice(0, 4).map(([id, label, n]) => html`<a href=${'#' + id} aria-current=${route === id ? 'page' : null}><span class="bn-ic"><${Icon} n=${id} s=${20} />${n > 0 && id === 'zeevs' && html`<i class="bn-badge" aria-label=${n + ' pendentes'}>${n}</i>`}</span>${label}</a>`)}
+    ${nav.slice(0, 4).map(([id, label, n]) => html`<a href=${'#' + id} aria-current=${route === id ? 'page' : null}><span class="bn-ic"><${Icon} n=${id} s=${20} />${n > 0 && (id === 'zeevs' || id === 'tarefas') && html`<i class="bn-badge" aria-label=${n + (id === 'tarefas' ? ' para fazer agora' : ' pendentes')}>${n}</i>`}</span>${label}</a>`)}
     <button type="button" class=${'bn-mais' + (nav.slice(4).some(([id]) => id === route) ? ' on' : '')} aria-expanded=${mais} aria-controls="menu-mais" onClick=${() => setMais(!mais)}><span class="bn-ic"><${Icon} n="mais" s=${20} /></span>Mais</button>
   </nav>
   ${mais && html`<div class="mais-scrim" onClick=${() => setMais(false)}></div>
@@ -1472,15 +1570,19 @@ function Shell() {
     ${nav.slice(4).map(([id, label, n]) => html`<a role="menuitem" href=${'#' + id} aria-current=${route === id ? 'page' : null}><${Icon} n=${id} s=${20} /><span>${label}</span>${n != null && n > 0 && html`<span class="count">${n}</span>`}</a>`)}
     <div class="mais-tema"><span>Tema</span><${TemaSeletor} /></div>
   </div>`}
-  ${openAsset && html`<${Drawer} asset=${openAsset} onClose=${() => setOpenId(null)} open=${open} />`}
+  ${openAsset && html`<${Drawer} asset=${openAsset} onClose=${() => setOpenId(null)} open=${open} novaTarefa=${criarTarefa} abrirTarefa=${abrirTarefa} />`}
   ${creating && editor && html`<${CreateDrawer} assets=${assets} onClose=${() => setCreating(false)} onCreated=${a => { setCreating(false); setOpenId(a.id); }} />`}
   <${Datalists} assets=${assets} people=${people} />
-  ${openZeevObj && html`<${ZeevDrawer} z=${openZeevObj} zeevs=${zeevs} open=${openZeev} openLic=${openLic} onClose=${() => setOpenZeevId(null)} />`}
+  ${openZeevObj && html`<${ZeevDrawer} z=${openZeevObj} zeevs=${zeevs} open=${openZeev} openLic=${openLic} novaTarefa=${criarTarefa} onClose=${() => setOpenZeevId(null)} />`}
+  ${openTarefaObj && html`<${TarefaDrawer} t=${openTarefaObj} onClose=${() => setOpenTarefaId(null)} openAsset=${abrirAtivoDaTarefa} openZeevNum=${abrirZeevPorNumero} />`}
+  ${novaTarefa && editor && html`<${TarefaCreate} preset=${novaTarefa.processo ? novaTarefa : null} onClose=${() => setNovaTarefa(null)} onCreated=${t => { setNovaTarefa(null); setOpenTarefaId(t.id); }} />`}
   ${openLicObj && html`<${LicDrawer} l=${openLicObj} zeevs=${zeevs} openZeev=${openZeev} onRenew=${renovar} onClose=${() => setOpenLicId(null)} />`}
   ${creatingZeev && editor && html`<${ZeevCreate} key=${zeevPreset ? 'p' + zeevPreset.licencas.join() : 'novo'} zeevs=${zeevs} preset=${zeevPreset} onClose=${() => { setCreatingZeev(false); setZeevPreset(null); }} onCreated=${z => { setCreatingZeev(false); setZeevPreset(null); setOpenZeevId(z.id); }} />`}
   ${creatingLic && editor && html`<${LicCreate} onClose=${() => setCreatingLic(false)} onCreated=${l => { setCreatingLic(false); setOpenLicId(l.id); }} />`}
   <datalist id="dl-programas">${[...new Set(licencas.map(l => l.programa))].sort().map(p => html`<option value=${p} />`)}</datalist>
   <datalist id="gestores-list">${gestores.map(g => html`<option value=${g} />`)}</datalist>
+  ${(openTarefaObj || novaTarefa) && html`<datalist id="dl-tombs">${assets.filter(a => a.tombamento).map(a => html`<option value=${a.tombamento}>${assetName(a)}${a.responsavel ? ' · ' + a.responsavel : ''}</option>`)}</datalist>
+  <datalist id="dl-zeevs">${zeevs.filter(z => z.numero && ['pendente', 'aprovado'].includes(z.situacao)).map(z => html`<option value=${z.numero}>${z.descricao || ''}</option>`)}</datalist>`}
   <div class="toasts" role="status" aria-live="polite">${toasts.map(t => html`<div class=${'toast' + (t.err ? ' err' : '')} key=${t.id}>${t.text}</div>`)}</div>`;
 }
 
@@ -1705,7 +1807,7 @@ function Quality({ assets, open }) {
 }
 
 /* ---------------- Gaveta de detalhe ---------------- */
-function Drawer({ asset: a, onClose, open }) {
+function Drawer({ asset: a, onClose, open, novaTarefa, abrirTarefa }) {
   const [act, setAct] = useState(null);
   const [editing, setEditing] = useState(false);
   const names = useStore(s => s.names);
@@ -1722,6 +1824,8 @@ function Drawer({ asset: a, onClose, open }) {
     ['Observações', a.observacoes],
   ].filter(([, v]) => v != null && v !== '');
   const allAssets = useStore(s => s.allAssets);
+  const todasTarefas = useStore(s => s.tarefas);
+  const tarefasA = a.tombamento ? todasTarefas.filter(t => t.tombamento === a.tombamento && !t.arquivada).sort((x, y) => (x.coluna === 'concluido') - (y.coluna === 'concluido') || (y.criadoEm || '').localeCompare(x.criadoEm || '')) : [];
   const secs = (a.secundarias || []).map(t => ({ t, x: allAssets.find(y => y.tombamento === t) }));
   const prim = primaryOf(a);
   const rp = a.reparo || {};
@@ -1745,8 +1849,12 @@ function Drawer({ asset: a, onClose, open }) {
       ${canEdit() ? html`<section>
         <div class="section-t"><h2>Próximo passo</h2></div>
         ${act ? html`<${ActionForm} action=${act} asset=${a} onDone=${() => setAct(null)} />` : html`
-        <div class="actions">${actions.map(x => html`<button class=${'btn' + (x.primary ? ' primary' : '') + (x.danger ? ' danger' : '')} onClick=${() => x.fields ? setAct(x) : Repo.commit(a, x.apply(a, {}), x.event(a, {})).then(ok => ok && toast(x.label + ': feito'))}>${x.label}</button>`)}</div>`}
+        <div class="actions">${actions.map(x => html`<button class=${'btn' + (x.primary ? ' primary' : '') + (x.danger ? ' danger' : '')} onClick=${() => x.fields ? setAct(x) : Repo.commit(a, x.apply(a, {}), x.event(a, {})).then(ok => ok && toast(x.label + ': feito'))}>${x.label}</button>`)}${novaTarefa && html`<button class="btn ghost" onClick=${() => novaTarefa({ processo: isRepair(a) ? 'reparo' : a.status === 'disponivel' || a.status === 'reservado' ? 'padronizacao' : 'suporte', tombamento: a.tombamento || '', colaborador: a.responsavel || a.reservadoPara || '' })}>Criar tarefa</button>`}</div>`}
       </section>` : html`<p class="muted" style=${{ margin: 0, fontSize: '13px' }}>Seu acesso é de leitura: você vê os dados, mas não altera.</p>`}
+      ${tarefasA.length > 0 && html`<section>
+        <div class="section-t"><h2>Tarefas</h2><span class="muted num" style=${{ fontSize: '12.5px' }}>${tarefasA.length}</span></div>
+        <div class="sec-list">${tarefasA.slice(0, 6).map(t => html`<button class="li" onClick=${() => abrirTarefa?.(t.id)}><span class="mono muted" style=${{ fontSize: '11.5px' }}>${COLUNAS[t.coluna]?.label}</span><span style=${{ minWidth: 0 }}><div class="t">${t.titulo}</div><div class="d">${PROCESSOS[t.processo]?.label} · ${nomeTec(t.responsavel)}</div></span><${PrioPill} t=${t} /></button>`)}</div>
+      </section>`}
       <section>
         <div class="section-t"><h2>Dados</h2>${canEdit() && html`<button class="btn ghost sm" onClick=${() => setEditing(!editing)}>${editing ? 'Cancelar' : 'Editar'}</button>`}</div>
         ${editing ? html`<${EditForm} asset=${a} onDone=${() => setEditing(false)} />` : html`<dl class="dl">${rows.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>`}
@@ -2008,7 +2116,7 @@ function Zeevs({ zeevs, gestores, open, onNew }) {
     <div class="muted num" style=${{ fontSize: '12.5px' }}>${rows.length} de ${zeevs.length} Zeevs</div>`}`;
 }
 
-function ZeevDrawer({ z, zeevs, open, onClose, openLic }) {
+function ZeevDrawer({ z, zeevs, open, onClose, openLic, novaTarefa }) {
   const todasLic = useStore(s => s.licencas);
   const licsZ = (z.licencas || []).map(id => todasLic.find(l => l.id === id)).filter(Boolean);
   const [act, setAct] = useState(null);
@@ -2037,7 +2145,7 @@ function ZeevDrawer({ z, zeevs, open, onClose, openLic }) {
       ${canEdit() ? html`<section>
         <div class="section-t"><h2>Próximo passo</h2></div>
         ${act ? html`<${ActionForm} action=${act} asset=${z} commit=${commit} onDone=${() => setAct(null)} />` : html`
-        <div class="actions">${actions.map(x => html`<button class=${'btn' + (x.primary ? ' primary' : '') + (x.danger ? ' danger' : '')} onClick=${() => x.fields ? setAct(x) : commit(z, x.apply(z, {}), x.event(z, {})).then(ok => ok && toast(x.label + ': feito'))}>${x.label}</button>`)}</div>`}
+        <div class="actions">${actions.map(x => html`<button class=${'btn' + (x.primary ? ' primary' : '') + (x.danger ? ' danger' : '')} onClick=${() => x.fields ? setAct(x) : commit(z, x.apply(z, {}), x.event(z, {})).then(ok => ok && toast(x.label + ': feito'))}>${x.label}</button>`)}${novaTarefa && ['pendente', 'aprovado'].includes(z.situacao) && html`<button class="btn ghost" onClick=${() => novaTarefa({ processo: 'zeev', zeev: z.numero || '', titulo: `Acompanhar Zeev ${z.numero || ''} – ${z.descricao || ''}`.trim(), descricao: z.observacao || z.descricao || '', passos: PROCESSOS.zeev.passos.slice(4).join('\n') })}>Criar tarefa</button>`}</div>`}
       </section>` : html`<p class="muted" style=${{ margin: 0, fontSize: '13px' }}>Seu acesso é de leitura: você vê os dados, mas não altera.</p>`}
       ${(licsZ.length > 0 || z.tipo === 'licenca') && html`<section>
         <div class="section-t"><h2>Licenças</h2><span class="muted num" style=${{ fontSize: '12.5px' }}>${licsZ.length}</span></div>
@@ -2346,6 +2454,384 @@ function LicNudge() {
   const n = licencas.filter(l => licStatus(l) === 'vence').reduce((s, l) => s + (l.quantidade || 1), 0);
   if (!n) return null;
   return html`<div class="banner"><b>${n} ${n === 1 ? 'licença vence' : 'licenças vencem'} nos próximos 30 dias.</b><span>Veja em Licenças → Renovações do mês e abra o Zeev de renovação. <a href="#licencas">Abrir licenças</a></span></div>`;
+}
+
+/* ---------------- Tarefas: quadro kanban com processos padronizados ---------------- */
+/* Prioridade: matriz urgente × importante, traduzida para Urgência, Impacto e Prioridade do GLPI
+   (escala 1 Muito baixa … 5 Muito alta, mesma da matriz padrão do GLPI). */
+const GLPI_NIVEL = { 1: 'Muito baixa', 2: 'Baixa', 3: 'Média', 4: 'Alta', 5: 'Muito alta' };
+const GLPI_IMPACTO = { 1: 'Muito baixo', 2: 'Baixo', 3: 'Médio', 4: 'Alto', 5: 'Muito alto' };
+const GLPI_TIPO = { 1: 'Incidente', 2: 'Requisição' };
+const PRIO_TOM = { 5: 'bad', 4: 'warn', 3: 'info', 2: 'mute', 1: 'mute' };
+const QUAD = {
+  agora:   { label: 'Fazer agora', dica: 'Urgente e importante', tom: 'bad',  u: 4, i: 4 },
+  agendar: { label: 'Agendar',     dica: 'Importante, sem urgência', tom: 'info', u: 2, i: 4 },
+  delegar: { label: 'Resolver rápido', dica: 'Urgente, pouco importante', tom: 'warn', u: 4, i: 2 },
+  depois:  { label: 'Quando der',  dica: 'Nem urgente nem importante', tom: 'mute', u: 2, i: 2 },
+};
+const QUAD_ORDEM = ['agora', 'agendar', 'delegar', 'depois'];
+/** Matriz de prioridade padrão do GLPI (urgência × impacto → prioridade). */
+const GLPI_MATRIZ = { 11: 1, 12: 1, 13: 2, 14: 2, 15: 2, 21: 1, 22: 2, 23: 2, 24: 3, 25: 3, 31: 2, 32: 2, 33: 3, 34: 4, 35: 4, 41: 2, 42: 3, 43: 4, 44: 4, 45: 5, 51: 2, 52: 3, 53: 4, 54: 5, 55: 5 };
+const quadDe = t => t.urgente ? (t.importante ? 'agora' : 'delegar') : (t.importante ? 'agendar' : 'depois');
+/** Urgente + importante + "colaborador parado" → Urgência Muito alta. */
+function glpiPrioridade(t) {
+  const q = QUAD[quadDe(t)];
+  const u = t.urgente && t.bloqueante ? 5 : q.u;
+  const i = q.i;
+  return { urgencia: u, impacto: i, prioridade: GLPI_MATRIZ[u * 10 + i] || 3 };
+}
+
+/** Processos padronizados do projeto. Categoria do GLPI é sugestão em texto até mapearmos os IDs reais. */
+const PROCESSOS = {
+  padronizacao: { label: 'Padronização de máquina', glpiTipo: 2, glpiCat: 'Hardware > Preparação de equipamento', urgente: false, importante: true, prazo: 3,
+    titulo: 'Padronização de máquina', passos: ['Conferir tombamento, serial e estado físico', 'Formatar e instalar o macOS atualizado', 'Criar o usuário padrão e ativar o FileVault', 'Instalar os agentes Apex One e ManageEngine Endpoint Central', 'Instalar os aplicativos padrão do projeto', 'Atualizar a máquina no Inventário Europa (status, responsável, projeto)', 'Entregar ao colaborador e registrar o aceite'] },
+  zeev: { label: 'Abertura de Zeev', glpiTipo: 2, glpiCat: 'Compras > Solicitação no Zeev', urgente: false, importante: true, prazo: 2,
+    titulo: 'Abrir Zeev', passos: ['Levantar o pedido (item, quantidade, colaborador e centro de resultado)', 'Conseguir orçamento ou cotação', 'Abrir o Zeev e anotar o número na tarefa', 'Registrar o Zeev no Inventário Europa', 'Acompanhar a aprovação do gestor', 'Acompanhar compras até a entrega ou conclusão'] },
+  applecare: { label: 'Ativação de AppleCare', glpiTipo: 2, glpiCat: 'Garantia > AppleCare', urgente: true, importante: true, prazo: 5,
+    titulo: 'Ativar AppleCare', passos: ['Confirmar serial e data de compra da máquina', 'Verificar se ainda está no prazo de adesão', 'Comprar ou ativar o plano (abrir Zeev se precisar)', 'Registrar a cobertura no Inventário Europa', 'Guardar o comprovante do plano'] },
+  cliente: { label: 'Acompanhamento de chamado com o cliente', glpiTipo: 1, glpiCat: 'Atendimento > Acompanhamento com o cliente', urgente: true, importante: true, prazo: 1,
+    titulo: 'Acompanhar chamado do cliente', passos: ['Registrar o problema relatado', 'Fazer o diagnóstico inicial', 'Dar retorno ao cliente com previsão', 'Resolver ou escalar para quem resolve', 'Confirmar com o cliente que ficou resolvido', 'Documentar a solução'] },
+  reparo: { label: 'Reparo de máquina', glpiTipo: 1, glpiCat: 'Hardware > Reparo', urgente: true, importante: true, prazo: 15,
+    titulo: 'Reparo de Máquina', passos: ['Diagnosticar e registrar o defeito', 'Entregar máquina de backup ao colaborador, se precisar', 'Pedir orçamento na assistência (iPlace, iJob ou AppleCare)', 'Abrir o Zeev "Reparo de Máquina <tombamento>"', 'Enviar à assistência e anotar a OS', 'Receber, testar e devolver ao colaborador', 'Atualizar a etapa no Inventário Europa'] },
+  envio: { label: 'Envio ou coleta de máquina', glpiTipo: 2, glpiCat: 'Logística > Envio e coleta', urgente: false, importante: true, prazo: 7,
+    titulo: 'Envio de máquina', passos: ['Confirmar endereço e contato com o colaborador', 'Abrir o Zeev de frete', 'Embalar e despachar ou agendar a coleta', 'Acompanhar o rastreio', 'Confirmar o recebimento', 'Atualizar a máquina no Inventário Europa'] },
+  entrada: { label: 'Entrada de colaborador', glpiTipo: 2, glpiCat: 'Acessos > Entrada de colaborador', urgente: false, importante: true, prazo: 5,
+    titulo: 'Entrada de colaborador', passos: ['Separar e padronizar a máquina', 'Providenciar as licenças (Zeev, se precisar)', 'Liberar contas e acessos', 'Entregar o equipamento e orientar', 'Registrar no Inventário Europa'] },
+  saida: { label: 'Saída de colaborador', glpiTipo: 2, glpiCat: 'Acessos > Saída de colaborador', urgente: true, importante: false, prazo: 5,
+    titulo: 'Saída de colaborador', passos: ['Agendar a devolução ou coleta da máquina', 'Fazer backup dos dados, se pedido', 'Liberar ou realocar as licenças', 'Formatar e conferir a máquina', 'Atualizar o Inventário Europa'] },
+  licenca: { label: 'Licença de software', glpiTipo: 2, glpiCat: 'Software > Licenças', urgente: false, importante: true, prazo: 5,
+    titulo: 'Licença de software', passos: ['Confirmar programa, edição e usuário', 'Verificar se há licença livre', 'Abrir o Zeev de compra ou renovação, se precisar', 'Alocar a licença ao usuário', 'Atualizar o controle de licenças'] },
+  suporte: { label: 'Suporte ao usuário', glpiTipo: 1, glpiCat: 'Suporte > Atendimento ao usuário', urgente: true, importante: false, prazo: 1,
+    titulo: 'Suporte ao usuário', passos: ['Entender o problema', 'Resolver ou escalar', 'Confirmar com o usuário'] },
+  inventario: { label: 'Inventário e mapeamento', glpiTipo: 2, glpiCat: 'Inventário > Conferência', urgente: false, importante: true, prazo: 10,
+    titulo: 'Conferência de inventário', passos: ['Levantar os equipamentos do projeto ou sala', 'Conferir com o Inventário Europa', 'Corrigir as divergências'] },
+  outro: { label: 'Outra atividade', glpiTipo: 2, glpiCat: 'Outros', urgente: false, importante: false, prazo: null, titulo: '', passos: [] },
+};
+const COLUNAS = {
+  afazer: { label: 'A fazer' }, andamento: { label: 'Em andamento' }, aguardando: { label: 'Aguardando' }, concluido: { label: 'Concluído' },
+};
+const AGUARDA = { zeev: 'Aprovação do Zeev', compras: 'Compras ou fornecedor', cliente: 'Retorno do cliente', assistencia: 'Assistência ou Apple', entrega: 'Entrega ou frete', outro: 'Outro motivo' };
+/** Técnicos do projeto Europa (responsáveis pelas tarefas). */
+const TECNICOS = [
+  { email: 'afsf2@cesar.org.br', nome: 'Ardilles Felix' },
+  { email: 'hsfm@cesar.org.br', nome: 'Heitor Santana' },
+  { email: 'ehbmj@cesar.org.br', nome: 'Edmilson Hugo' },
+];
+const tecnicos = () => { const me = store.state.authUser; const l = [...TECNICOS]; if (me && !l.some(t => t.email === me.email.toLowerCase())) l.push({ email: me.email.toLowerCase(), nome: me.nome }); return l; };
+const nomeTec = email => tecnicos().find(t => t.email === email)?.nome || email || 'Sem responsável';
+const addDias = (n) => { if (n == null) return ''; const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const tAtrasada = t => t.prazo && t.coluna !== 'concluido' && t.prazo < todayIso();
+const tProg = t => { const c = t.checklist || []; return { feito: c.filter(x => x.ok).length, total: c.length }; };
+const tHay = t => norm([t.titulo, t.descricao, PROCESSOS[t.processo]?.label, t.colaborador, t.tombamento, t.zeev, nomeTec(t.responsavel), t.glpi?.id && '#' + t.glpi.id].filter(Boolean).join(' '));
+
+/** Texto do chamado no formato do GLPI: o mesmo conteúdo que o agente vai mandar pela API. */
+function glpiChamado(t) {
+  const p = PROCESSOS[t.processo] || PROCESSOS.outro;
+  const g = glpiPrioridade(t);
+  const { feito, total } = tProg(t);
+  const linhas = [
+    t.descricao || '',
+    '',
+    `Processo: ${p.label}`,
+    t.colaborador && `Colaborador atendido: ${t.colaborador}`,
+    t.tombamento && `Equipamento (tombamento): ${t.tombamento}`,
+    t.zeev && `Zeev: ${t.zeev}`,
+    `Técnico responsável: ${nomeTec(t.responsavel)}`,
+    t.prazo && `Prazo: ${fmtDay(t.prazo)}`,
+    total ? `Checklist: ${feito} de ${total} passos feitos` : null,
+    ...(t.checklist || []).map(c => `  [${c.ok ? 'x' : ' '}] ${c.t}`),
+    `Classificação: ${QUAD[quadDe(t)].label} (${QUAD[quadDe(t)].dica})${t.bloqueante ? ', colaborador parado' : ''}`,
+    `Origem: Inventário Europa, tarefa ${t.id}`,
+  ].filter(x => x != null && x !== false);
+  return {
+    input: {
+      name: t.titulo,
+      content: linhas.join('\n').trim(),
+      type: p.glpiTipo,
+      urgency: g.urgencia,
+      impact: g.impacto,
+      priority: g.prioridade,
+      itilcategories_id: null,
+      _categoria_sugerida: p.glpiCat,
+      _requerente: t.colaborador || null,
+      _tecnico_email: t.responsavel || null,
+    },
+  };
+}
+const glpiTexto = t => { const c = glpiChamado(t).input; return [`Título: ${c.name}`, `Tipo: ${GLPI_TIPO[c.type]}`, `Categoria: ${c._categoria_sugerida}`, `Urgência: ${GLPI_NIVEL[c.urgency]}`, `Impacto: ${GLPI_IMPACTO[c.impact]}`, `Prioridade: ${GLPI_NIVEL[c.priority]}`, c._requerente ? `Requerente: ${c._requerente}` : null, '', c.content].filter(x => x != null).join('\n'); };
+
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('Copiado'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copiado'); } catch (_) { toast('Não foi possível copiar', true); } ta.remove(); }
+}
+
+const PrioPill = ({ t }) => { const g = glpiPrioridade(t); return html`<span class=${'pill ' + PRIO_TOM[g.prioridade]} title=${`GLPI: urgência ${GLPI_NIVEL[g.urgencia]}, impacto ${GLPI_IMPACTO[g.impacto]}`}>${GLPI_NIVEL[g.prioridade]}</span>`; };
+const QuadTag = ({ t }) => { const q = QUAD[quadDe(t)]; return html`<span class=${'qtag ' + quadDe(t)}>${q.label}</span>`; };
+
+function TCard({ t, onOpen }) {
+  const p = PROCESSOS[t.processo] || PROCESSOS.outro;
+  const { feito, total } = tProg(t);
+  const late = tAtrasada(t);
+  const espera = t.coluna === 'aguardando' ? daysSince(t.aguardandoDesde) : null;
+  return html`<button class="card tcard" draggable=${canEdit()} onDragStart=${e => { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'move'; }} onClick=${() => onOpen(t.id)}>
+    <div class="row"><span class="tproc">${p.label}</span><${PrioPill} t=${t} /></div>
+    <div class="ttitle">${t.titulo}</div>
+    ${t.coluna === 'aguardando' && html`<div class="twait">Aguardando: ${AGUARDA[t.aguardando] || 'motivo não informado'}${espera != null ? ` · ${espera === 0 ? 'hoje' : espera + ' d'}` : ''}</div>`}
+    ${(t.tombamento || t.zeev || t.colaborador) && html`<div class="trefs">${t.tombamento && html`<span class="mono">${t.tombamento}</span>`}${t.zeev && html`<span class="mono">${t.zeev}</span>`}${t.colaborador && html`<span>${t.colaborador}</span>`}</div>`}
+    <div class="row">
+      <span class="tmeta"><span class="avatar sm" title=${nomeTec(t.responsavel)}>${initials(nomeTec(t.responsavel))}</span>${total > 0 && html`<span class=${'tck' + (feito === total ? ' done' : '')}>${feito}/${total}</span>`}${t.glpi?.id && html`<span class="mono">GLPI ${t.glpi.id}</span>`}</span>
+      ${t.prazo && html`<span class=${'age' + (late ? ' late' : '')}>${late ? 'atrasada · ' : ''}${fmtDay(t.prazo).slice(0, 5)}</span>`}
+    </div>
+  </button>`;
+}
+
+function Tarefas({ tarefas, open, onNew }) {
+  const loaded = useStore(s => s.tarefasLoaded);
+  const me = useStore(s => s.authUser?.email?.toLowerCase());
+  const [q, setQ] = useState('');
+  const [resp, setResp] = useState('todos');
+  const [proc, setProc] = useState('todos');
+  const [vista, setVista] = useState(() => lerParams().get('vista') || 'quadro');
+  const [verArq, setVerArq] = useState(false);
+  const [alvo, setAlvo] = useState(null);
+  useEffect(() => gravarParams('tarefas', { vista: vista === 'quadro' ? null : vista }), [vista]);
+  const base = useMemo(() => {
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    return tarefas.filter(t => !t.arquivada === !verArq
+      && (resp === 'todos' || (resp === 'minhas' ? t.responsavel === me : t.responsavel === resp))
+      && (proc === 'todos' || t.processo === proc)
+      && words.every(w => (t._hay ||= tHay(t)).includes(w)));
+  }, [tarefas, q, resp, proc, me, verArq]);
+  const procCount = useMemo(() => { const c = {}; tarefas.filter(t => !t.arquivada && t.coluna !== 'concluido').forEach(t => c[t.processo] = (c[t.processo] || 0) + 1); return c; }, [tarefas]);
+  const ordena = (a, b) => QUAD_ORDEM.indexOf(quadDe(a)) - QUAD_ORDEM.indexOf(quadDe(b)) || (b.bloqueante ? 1 : 0) - (a.bloqueante ? 1 : 0) || (a.prazo || '9999').localeCompare(b.prazo || '9999') || (a.criadoEm || '').localeCompare(b.criadoEm || '');
+  const cols = useMemo(() => Object.keys(COLUNAS).map(c => {
+    let items = base.filter(t => t.coluna === c);
+    items = c === 'concluido' ? items.sort((a, b) => (b.concluidaEm || '').localeCompare(a.concluidaEm || '')).slice(0, 30) : items.sort(ordena);
+    return { c, items, total: base.filter(t => t.coluna === c).length };
+  }), [base]);
+  const abertas = base.filter(t => t.coluna !== 'concluido');
+  const atrasadas = abertas.filter(tAtrasada).length;
+  const soltar = async (e, coluna) => {
+    e.preventDefault(); setAlvo(null);
+    const t = tarefas.find(x => x.id === e.dataTransfer.getData('text/plain'));
+    if (t && t.coluna !== coluna) await moverTarefa(t, coluna);
+  };
+  const head = html`<${PageHead} title="Tarefas" sub="O que a equipe está fazendo, por processo. A prioridade vem da matriz urgente × importante e já sai traduzida para o GLPI.">
+    <div class="actions">
+      <div class="seg" role="group" aria-label="Visualização"><button aria-pressed=${vista === 'quadro'} onClick=${() => setVista('quadro')}>Quadro</button><button aria-pressed=${vista === 'matriz'} onClick=${() => setVista('matriz')}>Matriz</button></div>
+      ${canEdit() && html`<button class="btn" title="Tarefas abertas ainda sem chamado, no formato da API do GLPI" onClick=${() => { const n = exportarGlpi(tarefas); toast(n ? `${n} ${n === 1 ? 'tarefa exportada' : 'tarefas exportadas'} para o GLPI` : 'Nenhuma tarefa aberta sem chamado no GLPI'); }}>Exportar para o GLPI</button>`}
+      ${canEdit() && html`<button class="btn primary" onClick=${() => onNew(null)}><${Icon} n="plus" />Nova tarefa</button>`}
+    </div><//>`;
+  if (!tarefas.length) return html`${head}${!loaded ? html`<${EmptyState} />` : html`<div class="panel empty"><h2>Nenhuma tarefa ainda</h2><p>Crie a primeira tarefa escolhendo um processo: a lista de passos, o prazo e a prioridade vêm preenchidos.</p>${canEdit() && html`<button class="btn primary" onClick=${() => onNew(null)}>Nova tarefa</button>`}</div>`}`;
+  return html`${head}
+    <div class="tfilters">
+      <div class="field"><label for="busca-tarefa">Buscar</label><input id="busca-tarefa" type="search" value=${q} onInput=${e => setQ(e.target.value)} placeholder="Título, colaborador, tombamento, Zeev…" /></div>
+      <div class="field"><label for="filtro-resp">Responsável</label>
+        <select id="filtro-resp" value=${resp} onChange=${e => setResp(e.target.value)}>
+          <option value="todos">Toda a equipe</option><option value="minhas">Minhas tarefas</option>
+          ${tecnicos().map(t => html`<option value=${t.email}>${t.nome}</option>`)}
+        </select></div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Processo">
+        <button class="chip" aria-pressed=${proc === 'todos'} onClick=${() => setProc('todos')}>Todos os processos</button>
+        ${Object.entries(PROCESSOS).filter(([k]) => procCount[k] || proc === k).map(([k, p]) => html`<button class="chip" aria-pressed=${proc === k} onClick=${() => setProc(proc === k ? 'todos' : k)}>${p.label}<span class="n">${procCount[k] || 0}</span></button>`)}
+      </div>
+      <span class="muted num" style=${{ fontSize: '12.5px' }}>${abertas.length} abertas${atrasadas ? html` · <b style=${{ color: 'var(--bad)' }}>${atrasadas} atrasadas</b>` : ''} · <button class="link" onClick=${() => setVerArq(!verArq)}>${verArq ? 'Voltar às ativas' : 'Ver arquivadas'}</button></span>
+    </div>
+    ${vista === 'matriz' ? html`<${MatrizTarefas} tarefas=${abertas} open=${open} />` : html`
+    <div class="board tboard">
+      ${cols.map(({ c, items, total }) => html`<section class=${'col' + (alvo === c ? ' drop-on' : '')} aria-label=${COLUNAS[c].label}
+          onDragOver=${e => { if (canEdit()) { e.preventDefault(); if (alvo !== c) setAlvo(c); } }} onDragLeave=${e => { if (!e.currentTarget.contains(e.relatedTarget)) setAlvo(null); }} onDrop=${e => soltar(e, c)}>
+        <div class="col-h"><h3>${COLUNAS[c].label}</h3><span class="n">${total}${c === 'concluido' && total > items.length ? ' (últimas 30)' : ''}</span></div>
+        ${items.map(t => html`<${TCard} key=${t.id} t=${t} onOpen=${open} />`)}
+        ${!items.length && html`<div class="muted" style=${{ fontSize: '12.5px', padding: '8px 4px' }}>${canEdit() ? 'Arraste uma tarefa para cá.' : 'Nada aqui.'}</div>`}
+      </section>`)}
+    </div>`}`;
+}
+
+function MatrizTarefas({ tarefas, open }) {
+  return html`<div class="tmatrix">
+    <div class="mx-ax mx-top"><span>Urgente</span><span>Sem urgência</span></div>
+    ${[['agora', 'agendar'], ['delegar', 'depois']].map((linha, i) => html`<div class="mx-row"><div class="mx-side">${i === 0 ? 'Importante' : 'Pouco importante'}</div>
+      ${linha.map(k => { const its = tarefas.filter(t => quadDe(t) === k).sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999')); const g = glpiPrioridade({ urgente: k === 'agora' || k === 'delegar', importante: k === 'agora' || k === 'agendar' });
+        return html`<section class=${'mx-q ' + k}><div class="mx-h"><b>${QUAD[k].label}</b><span class="muted">GLPI ${GLPI_NIVEL[g.prioridade]} · ${its.length}</span></div>
+          ${its.map(t => html`<button class="li" onClick=${() => open(t.id)}><span class="mono muted" style=${{ fontSize: '11.5px' }}>${COLUNAS[t.coluna].label}</span><span style=${{ minWidth: 0 }}><div class="t">${t.titulo}</div><div class="d">${PROCESSOS[t.processo]?.label} · ${nomeTec(t.responsavel)}${t.prazo ? ' · ' + fmtDay(t.prazo) : ''}</div></span>${tAtrasada(t) ? html`<span class="pill bad">Atrasada</span>` : html`<span></span>`}</button>`)}
+          ${!its.length && html`<div class="muted" style=${{ fontSize: '12.5px', padding: '10px 14px' }}>Nenhuma tarefa.</div>`}
+        </section>`; })}</div>`)}
+  </div>`;
+}
+
+/** Move a tarefa de coluna, guardando no histórico e as datas de espera e conclusão. */
+async function moverTarefa(t, coluna, extra = {}) {
+  const patch = { coluna, ...extra };
+  if (coluna === 'aguardando') { patch.aguardandoDesde = nowIso(); patch.aguardando = extra.aguardando || t.aguardando || null; }
+  if (coluna !== 'aguardando') { patch.aguardando = null; patch.aguardandoDesde = null; }
+  if (coluna === 'concluido') patch.concluidaEm = nowIso(); else patch.concluidaEm = null;
+  if (coluna === 'andamento' && !t.iniciadaEm) patch.iniciadaEm = nowIso();
+  const { feito, total } = tProg(t);
+  const pend = coluna === 'concluido' && total > feito ? ` com ${total - feito} ${total - feito === 1 ? 'passo pendente' : 'passos pendentes'}` : '';
+  const ok = await Repo.commitTarefa(t, patch, { tipo: coluna === 'concluido' ? 'recebido' : 'nota', titulo: `${COLUNAS[t.coluna]?.label || '—'} → ${COLUNAS[coluna].label}${pend}`, texto: coluna === 'aguardando' && patch.aguardando ? 'Aguardando: ' + AGUARDA[patch.aguardando] : null });
+  if (ok) toast(`Movida para ${COLUNAS[coluna].label}`);
+  return ok;
+}
+
+const TFIELDS = [
+  { k: 'titulo', label: 'Título', req: true },
+  { k: 'descricao', label: 'Descrição', type: 'textarea' },
+  { k: 'colaborador', label: 'Colaborador atendido', list: 'dl-pessoas' },
+  { k: 'tombamento', label: 'Tombamento', list: 'dl-tombs', placeholder: '026524' },
+  { k: 'zeev', label: 'Zeev', placeholder: '#67319', list: 'dl-zeevs' },
+  { k: 'prazo', label: 'Prazo', type: 'date' },
+];
+function PrioridadeCampos({ v, setV }) {
+  const g = glpiPrioridade(v); const q = QUAD[quadDe(v)];
+  return html`<fieldset class="tprio"><legend>Prioridade</legend>
+    <label class="tcheck"><input type="checkbox" checked=${v.urgente} onChange=${e => setV({ ...v, urgente: e.target.checked, bloqueante: e.target.checked ? v.bloqueante : false })} /><span><b>Urgente</b><br /><span class="muted">Tem prazo curto ou alguém está esperando</span></span></label>
+    <label class="tcheck"><input type="checkbox" checked=${v.importante} onChange=${e => setV({ ...v, importante: e.target.checked })} /><span><b>Importante</b><br /><span class="muted">Afeta o trabalho do colaborador ou do projeto</span></span></label>
+    ${v.urgente && html`<label class="tcheck"><input type="checkbox" checked=${v.bloqueante} onChange=${e => setV({ ...v, bloqueante: e.target.checked })} /><span><b>Colaborador parado</b><br /><span class="muted">Sem máquina ou sem conseguir trabalhar</span></span></label>`}
+    <div class="tprio-out"><span class=${'qtag ' + quadDe(v)}>${q.label}</span><span>No GLPI: urgência <b>${GLPI_NIVEL[g.urgencia]}</b>, impacto <b>${GLPI_IMPACTO[g.impacto]}</b> → prioridade <b>${GLPI_NIVEL[g.prioridade]}</b></span></div>
+  </fieldset>`;
+}
+function validaTarefa(v) { const e = {}; if (!String(v.titulo || '').trim()) e.titulo = 'Dê um título para a tarefa.'; if (v.zeev && !normNumero(v.zeev)) e.zeev = 'Use só números, como #67319.'; return e; }
+const limpaTarefa = v => ({ titulo: v.titulo.trim().replace(/\s+/g, ' '), descricao: (v.descricao || '').trim() || null, colaborador: (v.colaborador || '').trim() || null, tombamento: (v.tombamento || '').trim() || null,
+  zeev: v.zeev ? normNumero(v.zeev) : null, prazo: v.prazo || null, responsavel: v.responsavel || null, urgente: !!v.urgente, importante: !!v.importante, bloqueante: !!(v.urgente && v.bloqueante) });
+
+function tituloSugerido(k, x) {
+  const p = PROCESSOS[k] || PROCESSOS.outro;
+  if (k === 'reparo') return `Reparo de Máquina ${x.tombamento || x.colaborador || ''}`.trim();
+  const quem = x.colaborador ? ` – ${x.colaborador}` : x.tombamento ? ` ${x.tombamento}` : '';
+  return (p.titulo + quem).trim();
+}
+function TarefaCreate({ preset, onClose, onCreated }) {
+  const me = store.state.authUser?.email?.toLowerCase();
+  const inicial = (k, extra = {}) => { const p = PROCESSOS[k]; return { processo: k, titulo: p.titulo, urgente: p.urgente, importante: p.importante, bloqueante: false, prazo: addDias(p.prazo), passos: p.passos.join('\n'), ...extra }; };
+  const [v, setV] = useState(() => { const x = { descricao: '', colaborador: '', tombamento: '', zeev: '', responsavel: me, ...inicial(preset?.processo || 'padronizacao'), ...(preset || {}) }; if (!preset?.titulo) x.titulo = tituloSugerido(x.processo, x); return x; });
+  const [tocouTitulo, setTocouTitulo] = useState(!!preset?.titulo);
+  const [err, setErr] = useState({}); const [busy, setBusy] = useState(false);
+  const trocaProc = k => setV(x => { const base = inicial(k); return { ...x, processo: k, urgente: base.urgente, importante: base.importante, bloqueante: false, prazo: base.prazo, passos: base.passos, titulo: tocouTitulo ? x.titulo : tituloSugerido(k, x) }; });
+  const set = (k, val) => setV(x => { const n = { ...x, [k]: val }; if (!tocouTitulo && ['colaborador', 'tombamento'].includes(k)) n.titulo = tituloSugerido(n.processo, n); return n; });
+  const submit = async e => {
+    e.preventDefault(); const errs = validaTarefa(v); setErr(errs); if (Object.keys(errs).length) return;
+    setBusy(true);
+    const rec = await Repo.createTarefa({ ...limpaTarefa(v), processo: v.processo, coluna: 'afazer', checklist: v.passos.split('\n').map(s => s.trim()).filter(Boolean).map(t => ({ t, ok: false })) });
+    setBusy(false);
+    if (rec) { if (v.colaborador) Repo.ensurePerson(v.colaborador); toast('Tarefa criada'); onCreated(rec); }
+  };
+  return html`<div class="scrim" onClick=${onClose}></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Nova tarefa">
+    <div class="drawer-h"><div class="drawer-top"><div><div class="eyebrow">Tarefas</div><h1 style=${{ fontSize: '21px', marginTop: '2px' }}>Nova tarefa</h1></div><button class="btn ghost icon-btn" onClick=${onClose} aria-label="Fechar"><${Icon} n="x" s=${18} /></button></div></div>
+    <form class="drawer-b" onSubmit=${submit} noValidate>
+      <div class="field"><label for="tn-processo">Processo</label>
+        <select id="tn-processo" value=${v.processo} onChange=${e => trocaProc(e.target.value)}>${Object.entries(PROCESSOS).map(([k, p]) => html`<option value=${k}>${p.label}</option>`)}</select>
+        <span class="muted" style=${{ fontSize: '12px' }}>Preenche os passos, o prazo e a prioridade padrão. Dá para ajustar tudo.</span></div>
+      ${TFIELDS.map(f => html`<${Field} f=${f} id=${'tn-' + f.k} value=${v[f.k]} err=${err[f.k]} onInput=${x => { if (f.k === 'titulo') setTocouTitulo(true); set(f.k, x); }} />`)}
+      <div class="field"><label for="tn-resp">Responsável</label><select id="tn-resp" value=${v.responsavel} onChange=${e => set('responsavel', e.target.value)}>${tecnicos().map(t => html`<option value=${t.email}>${t.nome}</option>`)}</select></div>
+      <${PrioridadeCampos} v=${v} setV=${setV} />
+      <div class="field"><label for="tn-passos">Passos (um por linha)</label><textarea id="tn-passos" rows="7" value=${v.passos} onInput=${e => set('passos', e.target.value)}></textarea></div>
+      <div class="actions"><button class="btn primary" disabled=${busy}>${busy ? 'Salvando…' : 'Criar tarefa'}</button><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button></div>
+    </form>
+  </aside>`;
+}
+
+function TarefaForm({ t, onDone }) {
+  const [v, setV] = useState({ titulo: t.titulo || '', descricao: t.descricao || '', colaborador: t.colaborador || '', tombamento: t.tombamento || '', zeev: t.zeev || '', prazo: t.prazo || '', responsavel: t.responsavel || '', urgente: !!t.urgente, importante: !!t.importante, bloqueante: !!t.bloqueante, processo: t.processo });
+  const [err, setErr] = useState({}); const [busy, setBusy] = useState(false);
+  const submit = async e => {
+    e.preventDefault(); const errs = validaTarefa(v); setErr(errs); if (Object.keys(errs).length) return;
+    const next = { ...limpaTarefa(v), processo: v.processo };
+    const mudou = Object.keys(next).filter(k => JSON.stringify(t[k] ?? null) !== JSON.stringify(next[k] ?? null));
+    if (!mudou.length) { onDone(); return; }
+    const nomes = { titulo: 'Título', descricao: 'Descrição', colaborador: 'Colaborador', tombamento: 'Tombamento', zeev: 'Zeev', prazo: 'Prazo', responsavel: 'Responsável', urgente: 'Prioridade', importante: 'Prioridade', bloqueante: 'Prioridade', processo: 'Processo' };
+    setBusy(true); const ok = await Repo.commitTarefa(t, next, { tipo: 'edicao', titulo: 'Dados editados', texto: 'Campos: ' + [...new Set(mudou.map(k => nomes[k]))].join(', ') }); setBusy(false);
+    if (ok) { toast('Tarefa salva'); onDone(); }
+  };
+  return html`<form class="stack" style=${{ gap: '12px' }} onSubmit=${submit} noValidate>
+    <div class="field"><label for="te-processo">Processo</label><select id="te-processo" value=${v.processo} onChange=${e => setV({ ...v, processo: e.target.value })}>${Object.entries(PROCESSOS).map(([k, p]) => html`<option value=${k}>${p.label}</option>`)}</select></div>
+    ${TFIELDS.map(f => html`<${Field} f=${f} id=${'te-' + f.k} value=${v[f.k]} err=${err[f.k]} onInput=${x => setV({ ...v, [f.k]: x })} />`)}
+    <div class="field"><label for="te-resp">Responsável</label><select id="te-resp" value=${v.responsavel} onChange=${e => setV({ ...v, responsavel: e.target.value })}>${tecnicos().map(x => html`<option value=${x.email}>${x.nome}</option>`)}</select></div>
+    <${PrioridadeCampos} v=${v} setV=${setV} />
+    <div class="actions"><button class="btn primary" disabled=${busy}>${busy ? 'Salvando…' : 'Salvar'}</button><button type="button" class="btn ghost" onClick=${onDone}>Cancelar</button></div>
+  </form>`;
+}
+
+function TarefaDrawer({ t, onClose, openAsset, openZeevNum }) {
+  const names = useStore(s => s.names);
+  const allAssets = useStore(s => s.allAssets);
+  const [editing, setEditing] = useState(false);
+  const [espera, setEspera] = useState(null);
+  const [novoPasso, setNovoPasso] = useState('');
+  const [glpiId, setGlpiId] = useState(t.glpi?.id || '');
+  useEffect(() => { setEditing(false); setEspera(null); setNovoPasso(''); setGlpiId(t.glpi?.id || ''); }, [t.id]);
+  const p = PROCESSOS[t.processo] || PROCESSOS.outro;
+  const g = glpiPrioridade(t);
+  const { feito, total } = tProg(t);
+  const ativo = t.tombamento ? allAssets.find(a => a.tombamento === t.tombamento) : null;
+  const marcar = i => { const c = (t.checklist || []).map((x, j) => j === i ? { ...x, ok: !x.ok, por: !x.ok ? store.state.authUser?.nome || null : null, em: !x.ok ? nowIso() : null } : x); const item = c[i];
+    const extra = t.coluna === 'afazer' && item.ok ? { coluna: 'andamento', iniciadaEm: t.iniciadaEm || nowIso() } : {};
+    Repo.commitTarefa(t, { checklist: c, ...extra }, { tipo: item.ok ? 'recebido' : 'nota', titulo: (item.ok ? 'Passo feito: ' : 'Passo desmarcado: ') + item.t, texto: extra.coluna ? 'Tarefa passou para Em andamento.' : null }); };
+  const addPasso = e => { e.preventDefault(); const s = novoPasso.trim(); if (!s) return; Repo.commitTarefa(t, { checklist: [...(t.checklist || []), { t: s, ok: false }] }, { tipo: 'nota', titulo: 'Passo adicionado: ' + s }); setNovoPasso(''); };
+  const salvarGlpi = () => { const n = String(glpiId).replace(/\D/g, ''); if (n === String(t.glpi?.id || '')) return; Repo.commitTarefa(t, { glpi: n ? { id: Number(n), em: nowIso() } : null }, { tipo: 'nota', titulo: n ? `Chamado GLPI ${n} ligado` : 'Chamado GLPI desligado' }); };
+  const rows = [['Colaborador', t.colaborador], ['Responsável', nomeTec(t.responsavel)], ['Prazo', t.prazo && fmtDay(t.prazo) + (tAtrasada(t) ? ' (atrasada)' : '')], ['Descrição', t.descricao], ['Criada em', fmtDate(t.criadoEm)], ['Concluída em', t.concluidaEm && fmtDate(t.concluidaEm)]].filter(([, v]) => v);
+  return html`
+  <div class="scrim" onClick=${onClose}></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label=${t.titulo}>
+    <div class="drawer-h">
+      <div class="drawer-top"><div style=${{ minWidth: 0 }}><div class="eyebrow">${p.label}</div><h1 style=${{ fontSize: '20px', marginTop: '2px' }}>${t.titulo}</h1></div><button class="btn ghost icon-btn" onClick=${onClose} aria-label="Fechar"><${Icon} n="x" s=${18} /></button></div>
+      <div class="chips" style=${{ alignItems: 'center' }}><span class="pill plain">${COLUNAS[t.coluna]?.label}</span><${QuadTag} t=${t} /><${PrioPill} t=${t} />${t.bloqueante && html`<span class="pill bad">Colaborador parado</span>`}${t.arquivada && html`<span class="pill mute">Arquivada</span>`}</div>
+    </div>
+    <div class="drawer-b">
+      ${canEdit() ? html`<section>
+        <div class="section-t"><h2>Mover para</h2></div>
+        ${espera ? html`<form class="action-form" onSubmit=${async e => { e.preventDefault(); if (await moverTarefa(t, 'aguardando', { aguardando: espera })) setEspera(null); }}>
+            <h3>Aguardando o quê?</h3>
+            <div class="field"><label for="t-espera">Motivo</label><select id="t-espera" value=${espera} onChange=${e => setEspera(e.target.value)}>${Object.entries(AGUARDA).map(([k, l]) => html`<option value=${k}>${l}</option>`)}</select></div>
+            <div class="actions"><button class="btn primary">Confirmar</button><button type="button" class="btn ghost" onClick=${() => setEspera(null)}>Voltar</button></div>
+          </form>` : html`<div class="actions">
+          ${Object.entries(COLUNAS).filter(([k]) => k !== t.coluna).map(([k, c]) => html`<button class=${'btn' + (k === 'concluido' ? ' primary' : '')} onClick=${() => k === 'aguardando' ? setEspera(t.aguardando || (t.zeev ? 'zeev' : 'cliente')) : moverTarefa(t, k)}>${c.label}</button>`)}
+          ${t.coluna === 'aguardando' && html`<button class="btn ghost" onClick=${() => setEspera(t.aguardando || 'outro')}>Mudar motivo</button>`}
+        </div>`}
+        ${t.coluna === 'aguardando' && !espera && html`<p class="muted" style=${{ margin: '8px 0 0', fontSize: '13px' }}>Aguardando: <b>${AGUARDA[t.aguardando] || 'motivo não informado'}</b>${t.aguardandoDesde ? ` desde ${fmtDate(t.aguardandoDesde)}` : ''}.</p>`}
+      </section>` : html`<p class="muted" style=${{ margin: 0, fontSize: '13px' }}>Seu acesso é de leitura: você vê os dados, mas não altera.</p>`}
+      <section>
+        <div class="section-t"><h2>Passos</h2><span class="muted num" style=${{ fontSize: '12.5px' }}>${feito} de ${total}</span></div>
+        ${total > 0 && html`<div class="tbar" role="progressbar" aria-valuemin="0" aria-valuemax=${total} aria-valuenow=${feito}><i style=${{ width: (100 * feito / total) + '%' }}></i></div>`}
+        <ul class="tlist">${(t.checklist || []).map((c, i) => html`<li><label><input type="checkbox" checked=${c.ok} disabled=${!canEdit()} onChange=${() => marcar(i)} /><span class=${c.ok ? 'ok' : ''}>${c.t}</span></label>${c.ok && c.por && html`<span class="muted">${c.por.split(' ')[0]} · ${fmtDate(c.em)}</span>`}</li>`)}</ul>
+        ${canEdit() && html`<form class="tadd" onSubmit=${addPasso}><input type="text" value=${novoPasso} onInput=${e => setNovoPasso(e.target.value)} placeholder="Adicionar passo" aria-label="Adicionar passo" /><button class="btn sm">Adicionar</button></form>`}
+      </section>
+      ${(t.tombamento || t.zeev) && html`<section>
+        <div class="section-t"><h2>Ligações</h2></div>
+        <div class="sec-list">
+          ${t.tombamento && (ativo ? html`<button class="li" onClick=${() => openAsset(ativo.id)}><span class="mono">${t.tombamento}</span><span style=${{ minWidth: 0 }}><div class="t">${assetName(ativo)}</div><div class="d">${[ETAPA[ativo.etapa]?.label, ativo.responsavel].filter(Boolean).join(' · ')}</div></span><${StatusPill} s=${ativo.status} /></button>`
+            : html`<div class="li" style=${{ cursor: 'default' }}><span class="mono">${t.tombamento}</span><span class="muted" style=${{ fontSize: '12.5px' }}>Não encontrado no inventário</span><span></span></div>`)}
+          ${t.zeev && html`<button class="li" onClick=${() => openZeevNum(t.zeev)}><span class="mono">${t.zeev}</span><span style=${{ minWidth: 0 }}><div class="t">Abrir o Zeev</div><div class="d">Situação e aprovação ficam na página Zeevs</div></span><span></span></button>`}
+        </div>
+      </section>`}
+      <section>
+        <div class="section-t"><h2>Chamado no GLPI</h2><button class="btn ghost sm" onClick=${() => copiar(glpiTexto(t))}>Copiar chamado</button></div>
+        <dl class="dl"><dt>Tipo</dt><dd>${GLPI_TIPO[p.glpiTipo]}</dd><dt>Categoria</dt><dd>${p.glpiCat} <span class="muted">(sugestão)</span></dd><dt>Urgência</dt><dd>${GLPI_NIVEL[g.urgencia]}</dd><dt>Impacto</dt><dd>${GLPI_IMPACTO[g.impacto]}</dd><dt>Prioridade</dt><dd><b>${GLPI_NIVEL[g.prioridade]}</b></dd></dl>
+        ${canEdit() && html`<div class="tglpi"><label for="t-glpi">Nº do chamado</label><input id="t-glpi" inputmode="numeric" value=${glpiId} onInput=${e => setGlpiId(e.target.value)} placeholder="Depois de abrir no GLPI" /><button class="btn sm" onClick=${salvarGlpi}>Ligar</button></div>`}
+      </section>
+      <section>
+        <div class="section-t"><h2>Dados</h2>${canEdit() && html`<button class="btn ghost sm" onClick=${() => setEditing(!editing)}>${editing ? 'Cancelar' : 'Editar'}</button>`}</div>
+        ${editing ? html`<${TarefaForm} t=${t} onDone=${() => setEditing(false)} />` : html`<dl class="dl">${rows.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>`}
+      </section>
+      <section>
+        <div class="section-t"><h2>Histórico</h2><span class="muted num" style=${{ fontSize: '12.5px' }}>${(t.historico || []).length} registros</span></div>
+        <ol class="timeline">${[...(t.historico || [])].reverse().map(e => html`<li><span class=${'dot ' + e.tipo}></span><div style=${{ minWidth: 0 }}><div class="tt">${e.titulo}</div><div class="tm">${fmtDate(e.data)} · ${authorName(e, names)}</div>${e.texto && html`<div class="tx">${e.texto}</div>`}</div></li>`)}</ol>
+      </section>
+      ${canEdit() && html`<div><button class="btn ghost sm" onClick=${() => Repo.commitTarefa(t, { arquivada: !t.arquivada }, { tipo: 'nota', titulo: t.arquivada ? 'Tarefa desarquivada' : 'Tarefa arquivada' }).then(ok => ok && toast(t.arquivada ? 'Tarefa de volta ao quadro' : 'Tarefa arquivada'))}>${t.arquivada ? 'Desarquivar' : 'Arquivar tarefa'}</button></div>`}
+    </div>
+  </aside>`;
+}
+
+/** Arquivo para o agente do GLPI: tarefas abertas ainda sem chamado, já no formato da API (POST /Ticket). */
+function exportarGlpi(tarefas) {
+  const pend = tarefas.filter(t => !t.arquivada && t.coluna !== 'concluido' && !t.glpi?.id);
+  const dados = { formato: 'inventario-europa-glpi', versao: 1, geradoEm: nowIso(), tarefas: pend.map(t => ({ tarefaId: t.id, ...glpiChamado(t) })) };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = `glpi-pendentes-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return pend.length;
 }
 
 /* ---------------- Correção de dados (só administradores) ---------------- */
