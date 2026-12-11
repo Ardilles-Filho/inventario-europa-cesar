@@ -624,6 +624,36 @@ tbody tr:focus-visible td { background: var(--accent-soft); }
   .mx-row { grid-template-columns: minmax(0, 1fr); }
   .mx-side { padding-top: 4px; }
 }
+/* ---------- Quadros em tons de laranja, ocupando a largura toda ---------- */
+.content.wide { max-width: none; }
+.board.tons { grid-template-columns: repeat(4, minmax(250px, 1fr)); align-items: stretch; gap: 14px; }
+.board.tons .col { padding: 0; overflow: hidden; gap: 0; background: color-mix(in srgb, var(--c-head) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c-head) 40%, transparent); outline-offset: -3px; }
+.board.tons .col-h { background: var(--c-head); color: var(--c-ink); padding: 11px 14px; align-items: center; }
+.board.tons .col-h h3 { color: inherit; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+.board.tons .col-h .n { color: inherit; opacity: 1; font-weight: 700; font-size: 12.5px; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; display: inline-grid; place-items: center; background: color-mix(in srgb, var(--c-ink) 16%, transparent); }
+.board.tons .col-b { display: flex; flex-direction: column; gap: 8px; padding: 10px; flex: 1; min-height: 0; }
+.board.tons .card { border-left: 4px solid var(--c-edge); }
+.board.tons .col-vazia { font-size: 12.5px; padding: 18px 8px; text-align: center; color: var(--fg-2); border: 1.5px dashed color-mix(in srgb, var(--c-edge) 55%, transparent); border-radius: 8px; }
+.col.t0 { --c-head: #ffd9c2; --c-ink: #5a2304; --c-edge: #f08a4b; }
+.col.t1 { --c-head: #ff8a3d; --c-ink: #2b0f00; --c-edge: #ff6002; }
+.col.t2 { --c-head: #dd3805; --c-ink: #ffffff; --c-edge: #dd3805; }
+.col.t3 { --c-head: #8a2a06; --c-ink: #ffffff; --c-edge: #8a2a06; }
+.board.tons .col.drop-on { outline: 3px dashed var(--c-edge); background: color-mix(in srgb, var(--c-head) 26%, var(--surface)); }
+.tboard .col.t3 .card .ttitle { color: var(--fg-2); }
+@media (min-width: 761px) { .board.tons { min-height: calc(100vh - 330px); } }
+.tweek { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: var(--r); background: linear-gradient(90deg, #ff6002, #dd3805); color: #fff; }
+.tweek b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.tweek .tw-n { display: flex; gap: 18px; align-items: baseline; font-size: 13px; flex-wrap: wrap; }
+.tweek .tw-bar { height: 8px; background: rgba(255, 255, 255, .28); border-radius: 999px; overflow: hidden; }
+.tweek .tw-bar i { display: block; height: 100%; background: #fff; border-radius: 999px; transition: width .3s; }
+.tweek .tw-msg { font-size: 13px; font-weight: 600; text-align: right; }
+@media (max-width: 760px) { .tweek { grid-template-columns: minmax(0, 1fr); } .tweek .tw-msg { text-align: left; } }
+/* Seletor de tema: três partes iguais, sempre dentro da barra lateral */
+.tema { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; box-sizing: border-box; align-self: stretch; padding: 3px; gap: 2px; }
+.tema button { justify-content: center; min-width: 0; padding: 6px 4px; gap: 4px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tema button svg { flex: none; }
+.side .tema button svg { display: none; }
+.mais-tema .tema { width: auto; min-width: 220px; }
 </style>
 
 <div id="app"></div>
@@ -1573,7 +1603,7 @@ function Shell() {
         <${TemaBotao} />
         ${editor && html`<button class="btn primary" onClick=${() => setCreating(true)}><${Icon} n="plus" /><span class="new-label">Novo ativo</span></button>`}
       </header>
-      <main class="content">
+      <main class=${'content' + (route === 'tarefas' || route === 'reparos' ? ' wide' : '')}>
         <${ConnBanner} conn=${conn} />
         ${route === 'painel' && html`<${Dashboard} assets=${assets} open=${open} setQuery=${setQuery} />`}
         ${route === 'tarefas' && html`<${Tarefas} tarefas=${tarefas} open=${abrirTarefa} onNew=${criarTarefa} />`}
@@ -1799,9 +1829,10 @@ function Repairs({ assets, open }) {
   return html`
     <${PageHead} title="Reparos" sub=${`${total} equipamentos entre orçamento e retirada, somando ${fmtMoney(spend)} em orçamentos. Abra um cartão para avançar a etapa.`} />
     ${!assets.length ? html`<${EmptyState} />` : html`
-    <div class="board">
-      ${cols.map(c => html`<section class="col" aria-label=${ETAPA[c.s].label}>
+    <div class="board tons">
+      ${cols.map((c, ci) => html`<section class=${'col t' + ci} aria-label=${ETAPA[c.s].label}>
         <div class="col-h"><h3>${ETAPA[c.s].label}</h3><span class="n">${c.items.length}${c.items.some(x => x.a.reparo?.orcamento) ? ' · ' + fmtMoney(c.items.reduce((t, x) => t + (x.a.reparo?.orcamento || 0), 0)) : ''}</span></div>
+        <div class="col-b">
         ${c.items.map(({ a, d }) => html`<button class="card" onClick=${() => open(a.id)}>
           <div class="row"><span class="t" style=${{ fontWeight: 500 }}>${assetName(a)}</span><span class="mono muted">${a.tombamento || ''}</span></div>
           <div class="muted" style=${{ fontSize: '12.5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>${a.reparo?.defeito || a.observacoes || 'Defeito não descrito'}</div>
@@ -1810,7 +1841,8 @@ function Repairs({ assets, open }) {
           ${acStatus(a) === 'ativo' && a.reparo?.cobertura !== 'Applecare' && html`<div><span class="pill ok">Coberto pelo AppleCare</span></div>`}
           ${(a.reparo?.orcamento || a.reparo?.cobertura) && html`<div style=${{ fontSize: '12.5px' }}>${a.reparo.cobertura ? html`<span class="pill plain info">${a.reparo.cobertura}</span>` : html`<span class="num">${fmtMoney(a.reparo.orcamento)}</span>`}</div>`}
         </button>`)}
-        ${!c.items.length && html`<div class="muted" style=${{ fontSize: '12.5px', padding: '8px 4px' }}>Nenhum equipamento nesta etapa.</div>`}
+        ${!c.items.length && html`<div class="col-vazia">Nenhum equipamento nesta etapa.</div>`}
+        </div>
       </section>`)}
     </div>`}`;
 }
@@ -2608,6 +2640,7 @@ const TECNICOS = [
 const tecnicos = () => { const me = store.state.authUser; const l = [...TECNICOS]; if (me && !l.some(t => t.email === me.email.toLowerCase())) l.push({ email: me.email.toLowerCase(), nome: me.nome }); return l; };
 const nomeTec = email => tecnicos().find(t => t.email === email)?.nome || email || 'Sem responsável';
 const addDias = (n) => { if (n == null) return ''; const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const diaLocal = iso => { if (!iso) return ''; const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const tAtrasada = t => t.prazo && t.coluna !== 'concluido' && t.prazo < todayIso();
 const tProg = t => { const c = t.checklist || []; return { feito: c.filter(x => x.ok).length, total: c.length }; };
 const tHay = t => norm([t.titulo, t.descricao, PROCESSOS[t.processo]?.label, t.colaborador, t.tombamento, t.zeev, nomeTec(t.responsavel), t.glpi?.id && '#' + t.glpi.id].filter(Boolean).join(' '));
@@ -2727,15 +2760,35 @@ function Tarefas({ tarefas, open, onNew }) {
       </div>
       <span class="muted num" style=${{ fontSize: '12.5px' }}>${abertas.length} abertas${atrasadas ? html` · <b style=${{ color: 'var(--bad)' }}>${atrasadas} atrasadas</b>` : ''} · <button class="link" onClick=${() => setVerArq(!verArq)}>${verArq ? 'Voltar às ativas' : 'Ver arquivadas'}</button></span>
     </div>
+    <${Progresso} tarefas=${tarefas} />
     ${vista === 'matriz' ? html`<${MatrizTarefas} tarefas=${abertas} open=${open} />` : html`
-    <div class="board tboard">
-      ${cols.map(({ c, items, total }) => html`<section class=${'col' + (alvo === c ? ' drop-on' : '')} aria-label=${COLUNAS[c].label}
+    <div class="board tboard tons">
+      ${cols.map(({ c, items, total }, ci) => html`<section class=${'col t' + ci + (alvo === c ? ' drop-on' : '')} aria-label=${COLUNAS[c].label}
           onDragOver=${e => { if (canEdit()) { e.preventDefault(); if (alvo !== c) setAlvo(c); } }} onDragLeave=${e => { if (!e.currentTarget.contains(e.relatedTarget)) setAlvo(null); }} onDrop=${e => soltar(e, c)}>
-        <div class="col-h"><h3>${COLUNAS[c].label}</h3><span class="n">${total}${c === 'concluido' && total > items.length ? ' (últimas 30)' : ''}</span></div>
+        <div class="col-h"><h3>${COLUNAS[c].label}</h3><span class="n" title=${c === 'concluido' && total > items.length ? 'Mostrando as 30 mais recentes' : null}>${total}</span></div>
+        <div class="col-b">
         ${items.map(t => html`<${TCard} key=${t.id} t=${t} onOpen=${open} />`)}
-        ${!items.length && html`<div class="muted" style=${{ fontSize: '12.5px', padding: '8px 4px' }}>${canEdit() ? 'Arraste uma tarefa para cá.' : 'Nada aqui.'}</div>`}
+        ${!items.length && html`<div class="col-vazia">${c === 'concluido' ? 'Arraste aqui o que ficou pronto.' : canEdit() ? 'Arraste uma tarefa para cá.' : 'Nada aqui.'}</div>`}
+        </div>
       </section>`)}
     </div>`}`;
+}
+
+/** Faixa de progresso: o que a equipe concluiu na semana e hoje, para dar ritmo ao quadro. */
+function Progresso({ tarefas }) {
+  const ativas = tarefas.filter(t => !t.arquivada);
+  const semana = ativas.filter(t => t.coluna === 'concluido' && daysSince(t.concluidaEm) != null && daysSince(t.concluidaEm) < 7).length;
+  const hoje = ativas.filter(t => t.coluna === 'concluido' && diaLocal(t.concluidaEm) === todayIso()).length;
+  const abertas = ativas.filter(t => t.coluna !== 'concluido');
+  const agora = abertas.filter(t => quadDe(t) === 'agora').length;
+  const atras = abertas.filter(tAtrasada).length;
+  const pct = semana + abertas.length ? Math.round(100 * semana / (semana + abertas.length)) : 0;
+  const msg = !abertas.length ? 'Quadro limpo. Tudo em dia!' : atras ? `${atras} ${atras === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'}: comece por ${atras === 1 ? 'ela' : 'elas'}` : agora ? `${agora} para fazer agora` : pct >= 50 ? 'Mais da metade feita na semana' : 'Nada atrasado. Bom ritmo!';
+  return html`<div class="tweek" role="status">
+    <div class="tw-n"><span><b>${hoje}</b> hoje</span><span><b>${semana}</b> na semana</span><span><b>${abertas.length}</b> abertas</span></div>
+    <div class="tw-bar" role="progressbar" aria-label="Concluídas na semana" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct}><i style=${{ width: pct + '%' }}></i></div>
+    <div class="tw-msg">${msg}</div>
+  </div>`;
 }
 
 function MatrizTarefas({ tarefas, open }) {
@@ -2760,7 +2813,10 @@ async function moverTarefa(t, coluna, extra = {}) {
   const { feito, total } = tProg(t);
   const pend = coluna === 'concluido' && total > feito ? ` com ${total - feito} ${total - feito === 1 ? 'passo pendente' : 'passos pendentes'}` : '';
   const ok = await Repo.commitTarefa(t, patch, { tipo: coluna === 'concluido' ? 'recebido' : 'nota', titulo: `${COLUNAS[t.coluna]?.label || '—'} → ${COLUNAS[coluna].label}${pend}`, texto: coluna === 'aguardando' && patch.aguardando ? 'Aguardando: ' + AGUARDA[patch.aguardando] : null });
-  if (ok) toast(`Movida para ${COLUNAS[coluna].label}`);
+  if (ok) {
+    if (coluna === 'concluido') { const n = store.state.tarefas.filter(x => x.coluna === 'concluido' && diaLocal(x.concluidaEm) === todayIso()).length; toast(`Tarefa concluída! ${n === 1 ? 'Primeira do dia.' : n + ' concluídas hoje.'}`); }
+    else toast(`Movida para ${COLUNAS[coluna].label}`);
+  }
   return ok;
 }
 
