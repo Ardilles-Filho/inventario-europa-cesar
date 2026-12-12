@@ -2222,7 +2222,7 @@ function People({ assets, open, setQuery }) {
             </tr>` : html`<tr key=${p.id} class="linha-click" tabindex="0" onClick=${() => setVerId(p.id)} onKeyDown=${e => e.key === 'Enter' && e.target === e.currentTarget && setVerId(p.id)}>
               <td><div class="t">${p.nome}</div></td>
               <td class="muted">${p.projeto || '—'}</td>
-              <td class="num" style=${{ textAlign: 'right' }}>${byPerson.get(norm(p.nome)) ? html`<span class="link">${byPerson.get(norm(p.nome))}</span>` : html`<span class="muted">0</span>`}</td>
+              <td class="num" style=${{ textAlign: 'right' }}>${byPerson.get(norm(p.nome)) || html`<span class="muted">0</span>`}</td>
               <td onClick=${pare}>${canEdit() && html`<div class="actions-inline">
                 <button class="btn contorno sm" onClick=${() => { setEditId(p.id); setEv({ nome: p.nome, projeto: p.projeto || '', matricula: p.matricula || '', email: p.email || '', celular: p.celular || '' }); setConfirmId(null); }}>Editar</button>
                 <button class=${'btn sm ' + (confirmId === p.id ? 'danger' : 'contorno icone')} onClick=${() => remove(p)} onBlur=${() => setConfirmId(c => c === p.id ? null : c)} aria-label=${'Remover ' + p.nome}>${confirmId === p.id ? 'Confirmar remoção' : html`<${Icon} n="trash" />`}</button>
@@ -2683,10 +2683,12 @@ const PROCESSOS = {
     titulo: 'Reparo de Máquina', passos: ['Diagnosticar e registrar o defeito', 'Entregar máquina de backup ao colaborador, se precisar', 'Pedir orçamento na assistência (iPlace, iJob ou AppleCare)', 'Abrir o Zeev "Reparo de Máquina <tombamento>"', 'Enviar à assistência e anotar a OS', 'Receber, testar e devolver ao colaborador', 'Atualizar a etapa no Inventário Europa'] },
   envio: { label: 'Envio ou coleta de máquina', glpiTipo: 2, glpiCat: 'Logística > Envio e coleta', urgente: false, importante: true, prazo: 7,
     titulo: 'Envio de máquina', passos: ['Confirmar endereço e contato com o colaborador', 'Abrir o Zeev de frete', 'Embalar e despachar ou agendar a coleta', 'Acompanhar o rastreio', 'Confirmar o recebimento', 'Atualizar a máquina no Inventário Europa'] },
-  entrada: { label: 'Entrada de colaborador', glpiTipo: 2, glpiCat: 'Acessos > Entrada de colaborador', urgente: false, importante: true, prazo: 5,
-    titulo: 'Entrada de colaborador', passos: ['Separar e padronizar a máquina', 'Providenciar as licenças (Zeev, se precisar)', 'Liberar contas e acessos', 'Entregar o equipamento e orientar', 'Registrar no Inventário Europa'] },
-  saida: { label: 'Saída de colaborador', glpiTipo: 2, glpiCat: 'Acessos > Saída de colaborador', urgente: true, importante: false, prazo: 5,
-    titulo: 'Saída de colaborador', passos: ['Agendar a devolução ou coleta da máquina', 'Fazer backup dos dados, se pedido', 'Liberar ou realocar as licenças', 'Formatar e conferir a máquina', 'Atualizar o Inventário Europa'] },
+  entrada: { label: 'Onboarding', glpiTipo: 2, glpiCat: 'Acessos > Entrada de colaborador', urgente: false, importante: true, prazo: 5,
+    titulo: 'Onboarding', passos: ['Separar e padronizar a máquina', 'Providenciar as licenças (Zeev, se precisar)', 'Liberar contas e acessos', 'Entregar o equipamento e orientar', 'Registrar no Inventário Europa'] },
+  saida: { label: 'Offboarding', glpiTipo: 2, glpiCat: 'Acessos > Saída de colaborador', urgente: true, importante: false, prazo: 5,
+    titulo: 'Offboarding', passos: ['Agendar a devolução ou coleta da máquina', 'Fazer backup dos dados, se pedido', 'Liberar ou realocar as licenças', 'Formatar e conferir a máquina', 'Atualizar o Inventário Europa'] },
+  lab: { label: 'Liberar acesso ao lab', glpiTipo: 2, glpiCat: 'Acessos > Acesso ao laboratório', urgente: false, importante: true, prazo: 2,
+    titulo: 'Liberar acesso ao lab', passos: ['Confirmar o colaborador, o lab e o período de acesso', 'Confirmar a aprovação do gestor', 'Cadastrar o acesso (crachá ou biometria)', 'Avisar o colaborador que o acesso está liberado', 'Registrar a liberação na tarefa'] },
   licenca: { label: 'Licença de software', glpiTipo: 2, glpiCat: 'Software > Licenças', urgente: false, importante: true, prazo: 5,
     titulo: 'Licença de software', passos: ['Confirmar programa, edição e usuário', 'Verificar se há licença livre', 'Abrir o Zeev de compra ou renovação, se precisar', 'Alocar a licença ao usuário', 'Atualizar o controle de licenças'] },
   suporte: { label: 'Suporte ao usuário', glpiTipo: 1, glpiCat: 'Suporte > Atendimento ao usuário', urgente: true, importante: false, prazo: 1,
