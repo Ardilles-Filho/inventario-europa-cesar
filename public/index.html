@@ -2112,7 +2112,7 @@ function People({ assets, open, setQuery }) {
   const [busy, setBusy] = useState(false); const [q, setQ] = useState(''); const [limit, setLimit] = useState(150);
   const [editId, setEditId] = useState(null); const [ev, setEv] = useState({}); const [confirmId, setConfirmId] = useState(null);
   const byPerson = useMemo(() => { const m = new Map(); assets.filter(a => a.status !== 'baixado' && a.responsavel).forEach(a => { const k = norm(a.responsavel); m.set(k, (m.get(k) || 0) + 1); }); return m; }, [assets]);
-  const rows = useMemo(() => { const t = norm(q).trim(); return t ? people.filter(p => norm(p.nome + ' ' + (p.projeto || '')).includes(t)) : people; }, [people, q]);
+  const rows = useMemo(() => { const t = norm(q).trim(); return t ? people.filter(p => norm([p.nome, p.projeto, p.matricula, p.email, p.celular, (p.celular || '').replace(/\D/g, '')].filter(Boolean).join(' ')).includes(t)) : people; }, [people, q]);
   useEffect(() => setLimit(150), [q]);
   const add = async e => {
     e.preventDefault();
@@ -2124,7 +2124,8 @@ function People({ assets, open, setQuery }) {
   const saveEdit = async p => {
     const n = (ev.nome || '').trim(); if (!n) return;
     if (people.some(x => x.id !== p.id && norm(x.nome) === norm(n))) { toast('Já existe um colaborador com esse nome.', true); return; }
-    const ok = await Repo.updatePerson(p, { nome: n, projeto: (ev.projeto || '').trim() || null });
+    const cel = (ev.celular || '').trim();
+    const ok = await Repo.updatePerson(p, { nome: n, projeto: (ev.projeto || '').trim() || null, matricula: (ev.matricula || '').trim() || null, email: (ev.email || '').trim().toLowerCase() || null, celular: cel || null });
     if (ok) { toast('Colaborador atualizado'); setEditId(null); }
   };
   const remove = async p => { if (confirmId !== p.id) { setConfirmId(p.id); return; } setConfirmId(null); if (await Repo.removePerson(p)) toast('Colaborador removido da lista'); };
@@ -2139,25 +2140,29 @@ function People({ assets, open, setQuery }) {
       </div>
     </form>`}
     <div class="toolbar">
-      <div class="search" style=${{ maxWidth: '420px' }}><${Icon} n="search" /><input id="busca-colaboradores" type="search" placeholder="Buscar por nome ou projeto" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Buscar colaboradores" /></div>
+      <div class="search" style=${{ maxWidth: '420px' }}><${Icon} n="search" /><input id="busca-colaboradores" type="search" placeholder="Buscar por nome, projeto, matrícula, e-mail ou celular" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Buscar colaboradores" /></div>
       <span class="muted num" style=${{ fontSize: '12.5px' }}>${rows.length} de ${people.length}</span>
     </div>
     ${!peopleLoaded && conn !== 'offline' ? html`<${EmptyState} />` : !people.length ? html`<div class="panel empty"><h2>Nenhum colaborador cadastrado</h2><p>Adicione pelo formulário acima.</p></div>` : html`
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Nome</th><th>Projeto</th><th style=${{ textAlign: 'right' }}>Equipamentos</th><th></th></tr></thead>
+        <thead><tr><th>Nome</th><th>Matrícula</th><th>Contato</th><th>Projeto</th><th style=${{ textAlign: 'right' }}>Equipamentos</th><th></th></tr></thead>
         <tbody>
           ${rows.slice(0, limit).map(p => editId === p.id ? html`<tr key=${p.id} class="editing">
               <td><div class="field"><input aria-label="Nome" value=${ev.nome} onInput=${e => setEv({ ...ev, nome: e.target.value })} /></div></td>
+              <td><div class="field"><input aria-label="Matrícula" value=${ev.matricula} onInput=${e => setEv({ ...ev, matricula: e.target.value })} style=${{ width: '90px' }} /></div></td>
+              <td><div class="field"><input aria-label="E-mail" type="email" value=${ev.email} onInput=${e => setEv({ ...ev, email: e.target.value })} placeholder="E-mail" /></div><div class="field" style=${{ marginTop: '4px' }}><input aria-label="Celular" value=${ev.celular} onInput=${e => setEv({ ...ev, celular: e.target.value })} placeholder="Celular" /></div></td>
               <td><div class="field"><input aria-label="Projeto" list="dl-projetos" value=${ev.projeto} onInput=${e => setEv({ ...ev, projeto: e.target.value })} /></div></td>
               <td></td>
               <td><div class="actions-inline"><button class="btn primary sm" onClick=${() => saveEdit(p)}>Salvar</button><button class="btn ghost sm" onClick=${() => setEditId(null)}>Cancelar</button></div></td>
             </tr>` : html`<tr key=${p.id}>
               <td><div class="t">${p.nome}</div></td>
+              <td class="mono">${p.matricula || html`<span class="muted">—</span>`}</td>
+              <td style=${{ fontSize: '13px' }}>${p.email ? html`<div><a class="link" href=${'mailto:' + p.email}>${p.email}</a></div>` : ''}${p.celular ? html`<div class="num"><a class="link" href=${'https://wa.me/' + p.celular.replace(/\D/g, '')} target="_blank" rel="noopener" title="Abrir no WhatsApp">${p.celular}</a></div>` : ''}${!p.email && !p.celular ? html`<span class="muted">—</span>` : ''}</td>
               <td class="muted">${p.projeto || '—'}</td>
               <td class="num" style=${{ textAlign: 'right' }}>${byPerson.get(norm(p.nome)) ? html`<button class="link" onClick=${() => seeAssets(p.nome)}>${byPerson.get(norm(p.nome))}</button>` : html`<span class="muted">0</span>`}</td>
               <td>${canEdit() && html`<div class="actions-inline">
-                <button class="btn ghost sm" onClick=${() => { setEditId(p.id); setEv({ nome: p.nome, projeto: p.projeto || '' }); setConfirmId(null); }}>Editar</button>
+                <button class="btn ghost sm" onClick=${() => { setEditId(p.id); setEv({ nome: p.nome, projeto: p.projeto || '', matricula: p.matricula || '', email: p.email || '', celular: p.celular || '' }); setConfirmId(null); }}>Editar</button>
                 <button class=${'btn sm ' + (confirmId === p.id ? 'danger' : 'ghost')} onClick=${() => remove(p)} onBlur=${() => setConfirmId(c => c === p.id ? null : c)} aria-label=${'Remover ' + p.nome}>${confirmId === p.id ? 'Confirmar remoção' : html`<${Icon} n="trash" />`}</button>
               </div>`}</td>
             </tr>`)}
