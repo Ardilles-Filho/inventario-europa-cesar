@@ -378,7 +378,23 @@ td.zdesc .t { font-weight: 500; overflow-wrap: anywhere; }
 td select { height: 30px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); padding: 0 8px; }
 @media (max-width: 860px) { .access-form { grid-template-columns: minmax(0, 1fr); } }
 /* Colaboradores e máquinas secundárias */
-.people-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) auto; gap: 10px; align-items: end; }
+.people-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr); gap: 10px 12px; align-items: start; }
+.people-form .full { grid-column: 1 / -1; }
+.people-form .contatos { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, 1.2fr); gap: 10px 12px; }
+.people-form .rodape { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nome-galera { display: flex; gap: 8px; align-items: center; }
+.btn.contorno { border: 1px solid var(--line); background: transparent; border-radius: 999px; }
+.btn.contorno:hover { border-color: var(--accent, #ff6002); color: var(--accent, #ff6002); }
+.btn.contorno.icone { width: 30px; height: 30px; padding: 0; }
+tr.linha-click { cursor: pointer; }
+tr.linha-click:hover td { background: var(--surface-2, rgba(0,0,0,.03)); }
+tr.linha-click:focus-visible { outline: 2px solid var(--accent, #ff6002); outline-offset: -2px; }
+.maq-card { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: transparent; cursor: pointer; color: inherit; font: inherit; }
+.maq-card:hover { border-color: var(--accent, #ff6002); }
+.maq-card .tomb { font-family: var(--mono, ui-monospace, monospace); font-size: 13px; padding-top: 2px; }
+.maq-card .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.nome-galera input { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .people-form .contatos { grid-template-columns: minmax(0, 1fr); } }
 .people-form .btn { height: 36px; }
 .link { all: unset; cursor: pointer; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
 .link:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
@@ -1172,12 +1188,12 @@ const Repo = {
     if (store.state.people.some(p => norm(p.nome) === norm(n))) return;
     try { await this.db.collection('colaboradores').add({ nome: n, projeto: projeto || null, origem: 'manual', criadoEm: nowIso(), criadoPor: store.state.authUser?.email || null }); } catch (e) {}
   },
-  async addPerson(nome, projeto) {
+  async addPerson(nome, projeto, extra = {}) {
     const n = (nome || '').trim().replace(/\s+/g, ' ');
     if (!canEdit()) { this.readOnly(); return false; }
     if (!this.db) { toast('Sem conexão com o banco: o colaborador não foi salvo.', true); return false; }
     if (store.state.people.some(p => norm(p.nome) === norm(n))) { toast('Esse colaborador já está na lista.', true); return false; }
-    try { await this.db.collection('colaboradores').add({ nome: n, projeto: (projeto || '').trim() || null, origem: 'manual', criadoEm: nowIso(), criadoPor: store.state.authUser?.email || null }); return true; }
+    try { await this.db.collection('colaboradores').add({ nome: n, projeto: (projeto || '').trim() || null, matricula: extra.matricula || null, email: extra.email || null, celular: extra.celular || null, origem: 'manual', criadoEm: nowIso(), criadoPor: store.state.authUser?.email || null }); return true; }
     catch (e) { toast(/not_granted|permission|denied|forbidden/i.test(String(e?.code || e?.message)) ? 'Você só tem acesso de leitura a este inventário.' : `Não foi possível salvar: ${e?.message || e}`, true); return false; }
   },
   async updatePerson(p, patch) {
@@ -2106,11 +2122,48 @@ function CreateDrawer({ assets, onClose, onCreated }) {
 }
 
 /* ---------------- Colaboradores ---------------- */
+function PessoaDrawer({ p, assets, onClose, open }) {
+  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
+  const maquinas = assets.filter(a => a.status !== 'baixado' && a.responsavel && norm(a.responsavel) === norm(p.nome));
+  const antigas = assets.filter(a => a.antigoDono && norm(a.antigoDono) === norm(p.nome) && !(a.responsavel && norm(a.responsavel) === norm(p.nome)));
+  const Card = ({ a }) => html`<button class="maq-card" onClick=${() => { onClose(); open(a.id); }}>
+    <span class="tomb">${a.tombamento || '—'}</span>
+    <span style=${{ flex: 1, minWidth: 0 }}><div class="t">${assetName(a)}${isSecondary(a) ? html` <span class="muted" style=${{ fontWeight: 400 }}>· secundária</span>` : ''}</div>
+      <div class="muted" style=${{ fontSize: '12.5px' }}>${[a.configuracao, a.serial && 'S/N ' + a.serial].filter(Boolean).join(' · ') || CATEG_ONE[a.categoria]}</div>
+      <div class="chips"><${StatusPill} s=${a.status} /><${Stage} a=${a} /><${AcPill} a=${a} /></div></span>
+  </button>`;
+  const cel = p.celular ? p.celular.replace(/\D/g, '') : '';
+  return html`<div class="scrim" onClick=${onClose}></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label=${'Colaborador ' + p.nome}>
+    <div class="drawer-h"><div class="drawer-top"><div><div class="eyebrow">Colaborador</div><h1 style=${{ fontSize: '21px', marginTop: '2px' }}>${p.nome}</h1>${p.projeto && html`<div class="muted" style=${{ fontSize: '13px', marginTop: '4px' }}>${p.projeto}</div>`}</div><button class="btn ghost icon-btn" onClick=${onClose} aria-label="Fechar"><${Icon} n="x" s=${18} /></button></div></div>
+    <div class="drawer-b">
+      <section><div class="section-t"><h2>Equipamentos</h2><span class="muted">${maquinas.length}</span></div>
+        ${maquinas.length ? html`<div class="stack" style=${{ gap: '8px' }}>${maquinas.map(a => html`<${Card} a=${a} />`)}</div>` : html`<p class="muted" style=${{ margin: 0 }}>Nenhum equipamento com esta pessoa.</p>`}
+        ${antigas.length > 0 && html`<details style=${{ marginTop: '10px' }}><summary class="muted" style=${{ cursor: 'pointer', fontSize: '13px' }}>Já foi dono de ${antigas.length} ${antigas.length === 1 ? 'equipamento' : 'equipamentos'}</summary><div class="stack" style=${{ gap: '8px', marginTop: '8px' }}>${antigas.map(a => html`<${Card} a=${a} />`)}</div></details>`}
+      </section>
+      <section><div class="section-t"><h2>Contato</h2></div>
+        <dl class="dl">
+          <dt>Matrícula</dt><dd class="mono">${p.matricula || html`<span class="muted">Não informada</span>`}</dd>
+          <dt>E-mail</dt><dd>${p.email ? html`<a class="link" href=${'mailto:' + p.email}>${p.email}</a>` : html`<span class="muted">Não informado</span>`}</dd>
+          <dt>Celular</dt><dd>${p.celular ? html`<a class="link" href=${'https://wa.me/' + cel} target="_blank" rel="noopener" title="Abrir no WhatsApp">${p.celular}</a>` : html`<span class="muted">Não informado</span>`}</dd>
+          <dt>Projeto</dt><dd>${p.projeto || html`<span class="muted">Não informado</span>`}</dd>
+        </dl>
+        ${p.fonteContato && html`<p class="muted" style=${{ fontSize: '12px', margin: '8px 0 0' }}>Fonte: ${p.fonteContato}</p>`}
+      </section>
+    </div>
+  </aside>`;
+}
 function People({ assets, open, setQuery }) {
   const { people, peopleLoaded, conn } = useStore(s => s);
   const [nome, setNome] = useState(''); const [projeto, setProjeto] = useState(''); const [err, setErr] = useState('');
+  const [mat, setMat] = useState(''); const [mail, setMail] = useState(''); const [cel, setCel] = useState(''); const [errC, setErrC] = useState({});
+  const fmtCel = v => { const d = String(v || '').replace(/\D/g, ''); const x = d.length === 11 ? '55' + d : d; if (x.length === 13 && x.startsWith('55')) return `+55 (${x.slice(2, 4)}) ${x.slice(4, 9)}-${x.slice(9)}`; if (x.length === 12 && x.startsWith('55')) return `+55 (${x.slice(2, 4)}) ${x.slice(4, 8)}-${x.slice(8)}`; return String(v || '').trim(); };
+  const dupContato = (campo, valor, selfId) => valor && people.find(p => p.id !== selfId && String(p[campo] || '').toLowerCase() === String(valor).toLowerCase());
+  const abrirGalera = () => { const n = nome.trim(); if (n) navigator.clipboard?.writeText(n).then(() => toast('Nome copiado. Cole na busca do Galera.'), () => {}); window.open('https://galera.cesar.org.br/', '_blank', 'noopener'); };
   const [busy, setBusy] = useState(false); const [q, setQ] = useState(''); const [limit, setLimit] = useState(150);
   const [editId, setEditId] = useState(null); const [ev, setEv] = useState({}); const [confirmId, setConfirmId] = useState(null);
+  const [verId, setVerId] = useState(null); const ver = verId && people.find(x => x.id === verId);
+  const pare = e => e.stopPropagation();
   const byPerson = useMemo(() => { const m = new Map(); assets.filter(a => a.status !== 'baixado' && a.responsavel).forEach(a => { const k = norm(a.responsavel); m.set(k, (m.get(k) || 0) + 1); }); return m; }, [assets]);
   const rows = useMemo(() => { const t = norm(q).trim(); return t ? people.filter(p => norm([p.nome, p.projeto, p.matricula, p.email, p.celular, (p.celular || '').replace(/\D/g, '')].filter(Boolean).join(' ')).includes(t)) : people; }, [people, q]);
   useEffect(() => setLimit(150), [q]);
@@ -2118,13 +2171,21 @@ function People({ assets, open, setQuery }) {
     e.preventDefault();
     const n = nome.trim(); if (!n) { setErr('Informe o nome.'); return; }
     if (people.some(p => norm(p.nome) === norm(n))) { setErr('Esse colaborador já está na lista.'); return; }
-    setErr(''); setBusy(true); const ok = await Repo.addPerson(n, projeto); setBusy(false);
-    if (ok) { toast('Colaborador adicionado'); setNome(''); setProjeto(''); }
+    const m = mat.trim(), em = mail.trim().toLowerCase(), c = fmtCel(cel); const ec = {};
+    if (m && !/^[A-Za-z]?\d{3,6}$/.test(m)) ec.mat = 'Use só números, como no Galera (ex.: 02634).';
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) ec.mail = 'E-mail inválido.';
+    const dm = dupContato('matricula', m); if (dm) ec.mat = `Essa matrícula já é de ${dm.nome}.`;
+    const de = dupContato('email', em); if (de) ec.mail = `Esse e-mail já é de ${de.nome}.`;
+    setErrC(ec); if (Object.keys(ec).length) return;
+    setErr(''); setBusy(true); const ok = await Repo.addPerson(n, projeto, { matricula: m || null, email: em || null, celular: c || null }); setBusy(false);
+    if (ok) { toast('Colaborador adicionado'); setNome(''); setProjeto(''); setMat(''); setMail(''); setCel(''); setErrC({}); }
   };
   const saveEdit = async p => {
     const n = (ev.nome || '').trim(); if (!n) return;
     if (people.some(x => x.id !== p.id && norm(x.nome) === norm(n))) { toast('Já existe um colaborador com esse nome.', true); return; }
-    const cel = (ev.celular || '').trim();
+    const cel = fmtCel(ev.celular);
+    const dm = dupContato('matricula', (ev.matricula || '').trim(), p.id); if (dm) { toast(`Essa matrícula já é de ${dm.nome}.`, true); return; }
+    const de = dupContato('email', (ev.email || '').trim(), p.id); if (de) { toast(`Esse e-mail já é de ${de.nome}.`, true); return; }
     const ok = await Repo.updatePerson(p, { nome: n, projeto: (ev.projeto || '').trim() || null, matricula: (ev.matricula || '').trim() || null, email: (ev.email || '').trim().toLowerCase() || null, celular: cel || null });
     if (ok) { toast('Colaborador atualizado'); setEditId(null); }
   };
@@ -2136,7 +2197,12 @@ function People({ assets, open, setQuery }) {
       <div class="people-form">
         <div class="field"><label for="pessoa-nome">Nome completo *</label><input id="pessoa-nome" value=${nome} onInput=${e => { setNome(e.target.value); setErr(''); }} autocomplete="off" />${err && html`<span class="err">${err}</span>`}</div>
         <div class="field"><label for="pessoa-projeto">Projeto</label><input id="pessoa-projeto" list="dl-projetos" autocomplete="off" value=${projeto} onInput=${e => setProjeto(e.target.value)} placeholder="Ex.: EUROPA LISBOA (VALERIA)" /></div>
-        <button class="btn primary" disabled=${busy || conn === 'offline'}><${Icon} n="plus" />${busy ? 'Salvando…' : 'Adicionar'}</button>
+        <div class="contatos full">
+          <div class="field"><label for="pessoa-mat">Matrícula</label><input id="pessoa-mat" inputmode="numeric" value=${mat} onInput=${e => { setMat(e.target.value); setErrC({ ...errC, mat: null }); }} placeholder="Ex.: 02634" autocomplete="off" />${errC.mat && html`<span class="err">${errC.mat}</span>`}</div>
+          <div class="field"><label for="pessoa-mail">E-mail do CESAR</label><input id="pessoa-mail" type="email" value=${mail} onInput=${e => { setMail(e.target.value); setErrC({ ...errC, mail: null }); }} placeholder="login@cesar.org.br" autocomplete="off" />${errC.mail && html`<span class="err">${errC.mail}</span>`}</div>
+          <div class="field"><label for="pessoa-cel">Celular</label><input id="pessoa-cel" inputmode="tel" value=${cel} onInput=${e => setCel(e.target.value)} onBlur=${() => setCel(fmtCel(cel))} placeholder="(81) 99999-9999" autocomplete="off" /></div>
+        </div>
+        <div class="rodape"><button class="btn primary" disabled=${busy || conn === 'offline'}><${Icon} n="plus" />${busy ? 'Salvando…' : 'Adicionar'}</button><button type="button" class="btn contorno" onClick=${abrirGalera} title="Copia o nome digitado e abre o Galera numa aba nova"><${Icon} n="search" />Buscar no Galera</button><span class="muted" style=${{ fontSize: '12.5px' }}>Matrícula, e-mail e celular são opcionais. Não sabe? Busque no Galera.</span></div>
       </div>
     </form>`}
     <div class="toolbar">
@@ -2146,31 +2212,28 @@ function People({ assets, open, setQuery }) {
     ${!peopleLoaded && conn !== 'offline' ? html`<${EmptyState} />` : !people.length ? html`<div class="panel empty"><h2>Nenhum colaborador cadastrado</h2><p>Adicione pelo formulário acima.</p></div>` : html`
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Nome</th><th>Matrícula</th><th>Contato</th><th>Projeto</th><th style=${{ textAlign: 'right' }}>Equipamentos</th><th></th></tr></thead>
+        <thead><tr><th>Nome</th><th>Projeto</th><th style=${{ textAlign: 'right' }}>Equipamentos</th><th></th></tr></thead>
         <tbody>
           ${rows.slice(0, limit).map(p => editId === p.id ? html`<tr key=${p.id} class="editing">
-              <td><div class="field"><input aria-label="Nome" value=${ev.nome} onInput=${e => setEv({ ...ev, nome: e.target.value })} /></div></td>
-              <td><div class="field"><input aria-label="Matrícula" value=${ev.matricula} onInput=${e => setEv({ ...ev, matricula: e.target.value })} style=${{ width: '90px' }} /></div></td>
-              <td><div class="field"><input aria-label="E-mail" type="email" value=${ev.email} onInput=${e => setEv({ ...ev, email: e.target.value })} placeholder="E-mail" /></div><div class="field" style=${{ marginTop: '4px' }}><input aria-label="Celular" value=${ev.celular} onInput=${e => setEv({ ...ev, celular: e.target.value })} placeholder="Celular" /></div></td>
-              <td><div class="field"><input aria-label="Projeto" list="dl-projetos" value=${ev.projeto} onInput=${e => setEv({ ...ev, projeto: e.target.value })} /></div></td>
+              <td><div class="field"><input aria-label="Nome" value=${ev.nome} onInput=${e => setEv({ ...ev, nome: e.target.value })} placeholder="Nome" /></div><div class="field" style=${{ marginTop: '4px' }}><input aria-label="Matrícula" value=${ev.matricula} onInput=${e => setEv({ ...ev, matricula: e.target.value })} placeholder="Matrícula" /></div></td>
+              <td><div class="field"><input aria-label="Projeto" list="dl-projetos" value=${ev.projeto} onInput=${e => setEv({ ...ev, projeto: e.target.value })} placeholder="Projeto" /></div><div class="field" style=${{ marginTop: '4px' }}><input aria-label="E-mail" type="email" value=${ev.email} onInput=${e => setEv({ ...ev, email: e.target.value })} placeholder="E-mail" /></div><div class="field" style=${{ marginTop: '4px' }}><input aria-label="Celular" value=${ev.celular} onInput=${e => setEv({ ...ev, celular: e.target.value })} placeholder="Celular" /></div></td>
               <td></td>
               <td><div class="actions-inline"><button class="btn primary sm" onClick=${() => saveEdit(p)}>Salvar</button><button class="btn ghost sm" onClick=${() => setEditId(null)}>Cancelar</button></div></td>
-            </tr>` : html`<tr key=${p.id}>
+            </tr>` : html`<tr key=${p.id} class="linha-click" tabindex="0" onClick=${() => setVerId(p.id)} onKeyDown=${e => e.key === 'Enter' && e.target === e.currentTarget && setVerId(p.id)}>
               <td><div class="t">${p.nome}</div></td>
-              <td class="mono">${p.matricula || html`<span class="muted">—</span>`}</td>
-              <td style=${{ fontSize: '13px' }}>${p.email ? html`<div><a class="link" href=${'mailto:' + p.email}>${p.email}</a></div>` : ''}${p.celular ? html`<div class="num"><a class="link" href=${'https://wa.me/' + p.celular.replace(/\D/g, '')} target="_blank" rel="noopener" title="Abrir no WhatsApp">${p.celular}</a></div>` : ''}${!p.email && !p.celular ? html`<span class="muted">—</span>` : ''}</td>
               <td class="muted">${p.projeto || '—'}</td>
-              <td class="num" style=${{ textAlign: 'right' }}>${byPerson.get(norm(p.nome)) ? html`<button class="link" onClick=${() => seeAssets(p.nome)}>${byPerson.get(norm(p.nome))}</button>` : html`<span class="muted">0</span>`}</td>
-              <td>${canEdit() && html`<div class="actions-inline">
-                <button class="btn ghost sm" onClick=${() => { setEditId(p.id); setEv({ nome: p.nome, projeto: p.projeto || '', matricula: p.matricula || '', email: p.email || '', celular: p.celular || '' }); setConfirmId(null); }}>Editar</button>
-                <button class=${'btn sm ' + (confirmId === p.id ? 'danger' : 'ghost')} onClick=${() => remove(p)} onBlur=${() => setConfirmId(c => c === p.id ? null : c)} aria-label=${'Remover ' + p.nome}>${confirmId === p.id ? 'Confirmar remoção' : html`<${Icon} n="trash" />`}</button>
+              <td class="num" style=${{ textAlign: 'right' }}>${byPerson.get(norm(p.nome)) ? html`<span class="link">${byPerson.get(norm(p.nome))}</span>` : html`<span class="muted">0</span>`}</td>
+              <td onClick=${pare}>${canEdit() && html`<div class="actions-inline">
+                <button class="btn contorno sm" onClick=${() => { setEditId(p.id); setEv({ nome: p.nome, projeto: p.projeto || '', matricula: p.matricula || '', email: p.email || '', celular: p.celular || '' }); setConfirmId(null); }}>Editar</button>
+                <button class=${'btn sm ' + (confirmId === p.id ? 'danger' : 'contorno icone')} onClick=${() => remove(p)} onBlur=${() => setConfirmId(c => c === p.id ? null : c)} aria-label=${'Remover ' + p.nome}>${confirmId === p.id ? 'Confirmar remoção' : html`<${Icon} n="trash" />`}</button>
               </div>`}</td>
             </tr>`)}
         </tbody>
       </table>
       ${rows.length > limit && html`<div class="more"><button class="btn" onClick=${() => setLimit(limit + 200)}>Mostrar mais (${rows.length - limit} restantes)</button></div>`}
     </div>
-    <p class="muted" style=${{ fontSize: '12.5px', margin: 0 }}>Remover alguém da lista não altera os equipamentos que estão com a pessoa.</p>`}`;
+    <p class="muted" style=${{ fontSize: '12.5px', margin: 0 }}>Clique numa linha para ver os equipamentos e o contato da pessoa. Remover alguém da lista não altera os equipamentos que estão com a pessoa.</p>`}
+    ${ver && html`<${PessoaDrawer} p=${ver} assets=${assets} open=${open} onClose=${() => setVerId(null)} />`}`;
 }
 
 /* ---------------- Zeevs ---------------- */
